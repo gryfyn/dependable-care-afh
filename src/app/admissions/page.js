@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CreditCard, HeartHandshake, Landmark, ShieldPlus } from "lucide-react";
+import { Building2, HeartHandshake, Landmark, Wallet } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
@@ -8,35 +8,36 @@ import { admissionSteps } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export const metadata = {
-  title: "Admissions | Dependable Care",
-  description: "How moving in to Dependable Care works, what to bring, how care is paid for, and answers to common questions.",
+  title: "Referrals & admissions | Dependable Care",
+  description: "How to refer someone to Dependable Care residential treatment facility, what to include in a referral packet, funding, and common questions.",
 };
 
-const bring = [
-  "Photo ID and insurance cards (Medicare, Medicaid, supplemental)",
-  "A current medication list, and the medications themselves",
-  "Recent doctor's orders and any hospital discharge papers",
-  "Power of attorney or guardianship papers, if any",
-  "Advance directive or POLST form, if there is one",
-  "Clothes, toiletries, and a few familiar things from home",
+const packet = [
+  "Referral form or cover letter with contact details for the referral source",
+  "Recent psychiatric evaluation and diagnosis",
+  "Current medication list and prescriber contact",
+  "Recent history and physical, and TB screening",
+  "Recent progress or discharge notes",
+  "Legal status, if any (for example civil commitment or court conditions)",
+  "Insurance card and ID, if available",
 ];
 
-const payment = [
-  [CreditCard, "Private pay", "Most families pay a monthly rate directly. We'll give you the exact figure after the assessment."],
-  [Landmark, "Medicaid", "Residents who qualify may have care paid for through the state's Medicaid long-term care program. Ask us whether we have a Medicaid bed available."],
-  [ShieldPlus, "Long-term care insurance", "Many policies cover adult family homes. We'll help with the paperwork your insurer needs."],
-  [HeartHandshake, "Veterans' benefits", "Veterans and surviving spouses may qualify for Aid & Attendance to help with costs."],
+const funding = [
+  [Landmark, "Oregon Health Plan (Medicaid)", "Most residents' treatment and services are covered through the Oregon Health Plan, arranged with their coordinated care organization or county."],
+  [Building2, "County and program funding", "Placements may be arranged through county community mental health programs and state programs."],
+  [Wallet, "Room and board", "Residents usually contribute toward room and board from their income, such as SSI or SSDI. We'll explain the amount before admission."],
+  [HeartHandshake, "Private pay", "Private pay may be available. Call us to discuss."],
 ];
 
 const faqs = [
-  ["How much does it cost?", "It depends on the level of care needed. After we assess your loved one, we give you a single monthly rate in writing, covering room, meals and care. Call us for a current range."],
-  ["Can my parent bring their own furniture?", "Yes. A familiar chair, a quilt and photos on the wall make a new room feel like theirs. We'll tell you what fits."],
-  ["When can family visit?", `${site.visitingHours}. Call ahead so we can make sure your visit doesn't clash with a meal or an appointment.`],
-  ["What happens if care needs increase?", "We review the care plan whenever needs change and talk it through with you. If someone ever needs more than a home like ours can safely give, we'll help you plan the next step well ahead of time."],
-  ["Who handles doctor's appointments and prescriptions?", "We do. We coordinate with doctors, home health nurses and the pharmacy, arrange rides to appointments, and let you know what was said."],
-  ["How will we know how Mom or Dad is doing?", "Call any time. We'll also call you about anything important: a fall, a change in health, a new prescription."],
-  ["Can someone move in straight from the hospital?", "Often, yes. We work with hospital discharge planners and can sometimes arrange a move within a few days when a bed is free."],
-  ["Do you take residents with dementia?", "Yes. Our small size, steady routines and familiar faces suit many people living with dementia. We'll talk through their needs during the assessment."],
+  ["Who can make a referral?", "Case managers, hospital social workers, community mental health programs, care coordinators, families and individuals themselves. Most referrals come through a treatment team."],
+  ["How long do residents stay?", "It depends on each person's needs and goals. Stays are reviewed regularly with the resident and their team, always working toward the next, more independent setting."],
+  ["Can residents leave the facility?", "Residents take part in community outings, appointments and activities. Time away is planned in line with each person's treatment plan and any legal requirements."],
+  ["Can family visit?", `Yes. Family involvement is encouraged when the resident wants it. ${site.visitingHours}.`],
+  ["Do you accept people with co-occurring substance use?", "Often, yes, when the person is working on recovery. We'll talk through each situation during screening."],
+  ["What if someone is in crisis?", "Staff follow each resident's safety plan and work with crisis services. In an emergency we call 911. Anyone can call or text 988 for the Suicide & Crisis Lifeline."],
+  ["What happens at discharge?", "We plan discharge with the resident and their team well ahead of time, and coordinate with the next provider so support carries on."],
+  ["Do you have an opening now?", "Openings change often. Call us for current availability."],
 ];
 
 export default function AdmissionsPage() {
@@ -46,18 +47,18 @@ export default function AdmissionsPage() {
       <main id="main">
         <PageHero
           variant="panel"
-          eyebrow="Admissions"
-          title="Moving in, without the guesswork."
-          intro="Choosing a care home is usually done in a hurry, often after a fall or a hospital stay. Here is exactly what happens, what to bring, and how care is paid for."
+          eyebrow="Referrals"
+          title="Making a referral."
+          intro="We work closely with case managers, hospital teams, community mental health programs and families. Here's how referrals work, what to send, and how placements are funded."
         >
           <div className="on-ink rounded-3xl bg-ink p-8 text-paper sm:p-10">
-            <p className="text-sm font-bold uppercase tracking-[0.14em] text-lime">At a glance</p>
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-lime">For referral partners</p>
             <dl className="mt-6 space-y-5">
               {[
-                ["First step", "A phone call, usually 15 minutes"],
-                ["Before move-in", "A tour and a care assessment"],
-                ["Paying for care", "Private pay, Medicaid, insurance or VA"],
-                ["Hospital discharge", "We can often move quickly"],
+                ["First step", "Call us to check availability"],
+                ["Then", "Send the referral packet securely"],
+                ["Screening", "We review it and talk with you"],
+                ["Funding", "Oregon Health Plan, county or private pay"],
               ].map(([k, v]) => (
                 <div key={k} className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-b border-paper/10 pb-4 last:border-0 last:pb-0">
                   <dt className="text-paper/60">{k}</dt>
@@ -73,7 +74,7 @@ export default function AdmissionsPage() {
 
         {/* Steps */}
         <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-          <SectionHeading eyebrow="The process" title="Four steps, and we guide you through each one." />
+          <SectionHeading eyebrow="The process" title="From referral to admission, in four steps." />
           <ol className="relative mt-14 grid gap-10 lg:grid-cols-4 lg:gap-6">
             <span aria-hidden="true" className="absolute left-6 right-6 top-6 hidden h-0.5 bg-line lg:block" />
             {admissionSteps.map(([title, text], i) => (
@@ -90,17 +91,17 @@ export default function AdmissionsPage() {
           </ol>
         </section>
 
-        {/* Paying for care */}
+        {/* Funding */}
         <section className="on-ink bg-ink text-paper">
           <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
             <SectionHeading
-              eyebrow="Paying for care"
-              title="Ways families pay."
-              intro="Money is often the hardest part of the conversation. We'll be straight with you about costs from the first call."
+              eyebrow="Funding"
+              title="How placements are paid for."
+              intro="We'll confirm funding with you during screening, so there are no surprises for the resident."
               light
             />
             <ul className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-paper/10 sm:grid-cols-2 lg:grid-cols-4">
-              {payment.map(([Icon, title, text], i) => (
+              {funding.map(([Icon, title, text], i) => (
                 <li key={title} className="bg-ink p-8">
                   <Reveal delay={i * 90}>
                     <Icon className="h-8 w-8 text-lime" aria-hidden="true" />
@@ -113,22 +114,26 @@ export default function AdmissionsPage() {
           </div>
         </section>
 
-        {/* Bring + FAQ */}
+        {/* Packet + FAQ */}
         <section className="mx-auto grid max-w-7xl gap-16 px-5 py-24 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:py-32">
           <div>
-            <SectionHeading eyebrow="Move-in day" title="What to bring." intro="Don't worry if you can't find everything. We'll help you track down the rest." />
+            <SectionHeading
+              eyebrow="Referral packet"
+              title="What to send."
+              intro="Send what you have. We'll let you know if anything else is needed. Please send records by fax or secure email, never through the website form."
+            />
             <ul className="mt-8 space-y-4">
-              {bring.map((item) => (
+              {packet.map((item) => (
                 <Check key={item}>{item}</Check>
               ))}
             </ul>
             <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-[2rem]">
-              <Image src="/images/bedroom-2.jpg" alt="A bedroom ready for a new resident" fill sizes="(min-width: 1024px) 500px, 100vw" className="object-cover" />
+              <Image src="/images/reflection.jpg" alt="A person holding a mug by a window" fill sizes="(min-width: 1024px) 500px, 100vw" className="object-cover" />
             </div>
           </div>
 
           <div>
-            <SectionHeading eyebrow="Questions" title="What families ask us most." />
+            <SectionHeading eyebrow="Questions" title="What people ask us most." />
             <div className="mt-8 divide-y divide-line overflow-hidden rounded-3xl bg-paper">
               {faqs.map(([q, a], i) => (
                 <details key={q} className="group px-6 py-5 sm:px-8" open={i === 0}>
@@ -145,7 +150,7 @@ export default function AdmissionsPage() {
           </div>
         </section>
 
-        <CtaBand title="Still have questions?" text="A ten-minute call answers most of them. We'll tell you honestly whether we can help." />
+        <CtaBand title="Ready to talk about a referral?" text="Call us to check current openings and we'll walk you through the next steps." />
       </main>
       <Footer />
     </>

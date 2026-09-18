@@ -94,10 +94,10 @@ export function PageHero({ variant = "dark", eyebrow, title, intro, image, alt, 
   );
 }
 
-export function CtaBand({ title = "Come and see the house.", text = "The best way to know if it's right is to visit. Call us, or book a time online." }) {
+export function CtaBand({ title = "Know someone who could be a good fit?", text = "Call us to talk through a referral or ask about current openings." }) {
   return (
     <section className="on-ink relative overflow-hidden bg-ink text-paper">
-      <Image src="/images/family-visit.jpg" alt="" fill sizes="100vw" className="object-cover opacity-30" />
+      <Image src="/images/laughing-together.jpg" alt="" fill sizes="100vw" className="object-cover opacity-30" />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(15,51,64,0.97)_30%,rgba(15,51,64,0.7))]" />
       <div className="relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 py-20 sm:px-8 lg:flex-row lg:items-center">
         <div className="max-w-2xl">
@@ -109,8 +109,8 @@ export function CtaBand({ title = "Come and see the house.", text = "The best wa
             <Phone className="h-5 w-5" aria-hidden="true" />
             Call {site.phone}
           </a>
-          <Link href="/contact" className="inline-flex items-center rounded-full border-2 border-paper/30 px-7 py-4 font-bold hover:border-paper">
-            Book a tour
+          <Link href="/admissions" className="inline-flex items-center rounded-full border-2 border-paper/30 px-7 py-4 font-bold hover:border-paper">
+            Make a referral
           </Link>
         </div>
       </div>

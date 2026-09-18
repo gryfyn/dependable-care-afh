@@ -17,8 +17,8 @@ export default function Footer() {
             </span>
           </Link>
           <p className="mt-6 max-w-sm">
-            A small, licensed home where a few residents live with round-the-clock care, home cooking and people who
-            know them well.
+            A licensed residential treatment facility giving adults living with mental illness 24-hour support,
+            structure and a path toward independent living.
           </p>
           {site.licenseNumber && <p className="mt-4 text-sm text-paper/55">{site.licenseNumber}</p>}
         </div>
@@ -35,7 +35,7 @@ export default function Footer() {
         </nav>
 
         <nav aria-label="Footer services">
-          <p className="mb-4 text-sm font-bold uppercase tracking-[0.12em] text-lime">Care</p>
+          <p className="mb-4 text-sm font-bold uppercase tracking-[0.12em] text-lime">Services</p>
           <ul className="space-y-2">
             {serviceGroups.map((g) => (
               <li key={g.id}>
@@ -62,17 +62,19 @@ export default function Footer() {
             </li>
           </ul>
           <Link
-            href="/contact"
+            href="/admissions"
             className="mt-6 inline-flex rounded-full bg-lime px-6 py-3 font-bold text-ink hover:bg-paper"
           >
-            Book a tour
+            Make a referral
           </Link>
         </div>
       </div>
       <div className="border-t border-paper/10">
         <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 px-5 py-6 text-sm text-paper/50 sm:px-8">
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-          <p>We welcome residents of every race, religion, gender and background.</p>
+          <p>
+            In crisis? Call or text <a href="tel:988" className="font-bold text-paper/80 hover:text-paper">988</a>. In an emergency, call 911.
+          </p>
         </div>
       </div>
     </footer>

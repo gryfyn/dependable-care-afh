@@ -64,7 +64,7 @@ export default function Header() {
                 key={href}
                 href={href}
                 aria-current={isActive(href) ? "page" : undefined}
-                className={`relative rounded-full px-3.5 py-2 text-[0.95rem] transition-colors ${
+                className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-[0.95rem] transition-colors ${
                   isActive(href) ? "bg-mist font-bold text-ink" : "text-ink-soft hover:text-ink"
                 }`}
               >
@@ -76,16 +76,16 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <a
               href={site.phoneHref}
-              className="hidden items-center gap-2 rounded-full border-2 border-line px-4 py-2 font-bold text-ink hover:border-tide sm:inline-flex"
+              className="hidden items-center gap-2 whitespace-nowrap rounded-full border-2 border-line px-4 py-2 font-bold text-ink hover:border-tide sm:inline-flex xl:hidden 2xl:inline-flex"
             >
               <Phone className="h-4 w-4 text-tide" aria-hidden="true" />
               {site.phone}
             </a>
             <Link
-              href="/contact"
-              className="hidden rounded-full bg-tide px-5 py-2.5 font-bold text-paper hover:bg-tide-deep md:inline-flex"
+              href="/admissions"
+              className="hidden whitespace-nowrap rounded-full bg-tide px-5 py-2.5 font-bold text-paper hover:bg-tide-deep md:inline-flex"
             >
-              Book a tour
+              Make a referral
             </Link>
             <a href={site.phoneHref} className="rounded-full bg-tide p-3 text-paper sm:hidden" aria-label={`Call ${site.phone}`}>
               <Phone className="h-5 w-5" />
@@ -124,8 +124,8 @@ export default function Header() {
               <a href={site.phoneHref} className="flex items-center justify-center gap-2 rounded-full bg-tide px-6 py-4 font-bold text-paper">
                 <Phone className="h-5 w-5" aria-hidden="true" /> Call {site.phone}
               </a>
-              <Link href="/contact" className="rounded-full border-2 border-line px-6 py-4 text-center font-bold">
-                Book a tour
+              <Link href="/admissions" className="rounded-full border-2 border-line px-6 py-4 text-center font-bold">
+                Make a referral
               </Link>
             </div>
             <p className="mt-8 text-sm text-ink-soft">{fullAddress}</p>

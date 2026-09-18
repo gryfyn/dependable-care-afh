@@ -15,7 +15,7 @@ export async function POST(request) {
     return Response.json({ error: "The form could not be read. Please try again." }, { status: 400 });
   }
 
-  const { name, email, phone, reason, forWhom, when, message, company } = data;
+  const { name, email, phone, reason, role, organization, message, company } = data;
 
   // Honeypot: real people never fill in the hidden "company" field.
   if (company) return Response.json({ ok: true });
@@ -39,8 +39,8 @@ export async function POST(request) {
     ["Phone", phone],
     ["Email", email],
     ["Reason", reason],
-    ["Care is for", forWhom],
-    ["Preferred visit time", when],
+    ["Role", role],
+    ["Organization", organization],
   ]
     .filter(([, v]) => v)
     .map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#46626b">${k}</td><td style="padding:6px 0"><strong>${escape(v)}</strong></td></tr>`)

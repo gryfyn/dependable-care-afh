@@ -4,7 +4,7 @@
 
 export const site = {
   name: "Dependable Care",
-  kind: "Adult Family Home",
+  kind: "Residential Treatment Facility",
   url: "https://dependablecare.com", // TODO: real domain
 
   phone: "(123) 456-7890", // TODO: real number
@@ -18,18 +18,20 @@ export const site = {
     postal: "00000", // TODO
   },
 
-  licenseNumber: null, // TODO: e.g. "Licensed AFH #12345" — shown in the header bar and footer when set
+  licenseNumber: null, // TODO: e.g. "Licensed RTF #12345" — shown in the header bar and footer when set
   founded: null, // TODO: year — shown on the About page when set
-  capacity: null, // TODO: licensed number of residents, e.g. 5 — shown when set
+  capacity: null, // TODO: licensed number of beds, e.g. 16 — shown when set
 
-  visitingHours: "Visits by appointment, 7 days a week", // TODO: confirm
+  visitingHours: "Tours and visits by appointment", // TODO: confirm
   officeHours: "Phones answered 8am – 8pm, every day", // TODO: confirm
   timezone: "America/Los_Angeles",
 
   // TODO: real reviews only, with permission. The section stays hidden while this is empty.
-  // Shape: { quote: "...", name: "Mary S.", relation: "Daughter of a resident" }
+  // Shape: { quote: "...", name: "Mary S.", relation: "Case manager" }
   testimonials: [],
 };
+
+export const crisisLine = { label: "988 Suicide & Crisis Lifeline", call: "tel:988", text: "sms:988" };
 
 export const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postal}`;
 export const mapsQuery = encodeURIComponent(fullAddress);

@@ -3,11 +3,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
 import { PageHero, SectionHeading } from "@/components/Blocks";
-import { fullAddress, mapsQuery, site } from "@/lib/site";
+import { crisisLine, fullAddress, mapsQuery, site } from "@/lib/site";
 
 export const metadata = {
-  title: "Contact & tours | Dependable Care",
-  description: "Call, email or send a message to book a tour of Dependable Care adult family home.",
+  title: "Contact | Dependable Care",
+  description: "Call, email or send a message to Dependable Care residential treatment facility about referrals, openings or tours.",
 };
 
 export default function ContactPage() {
@@ -24,9 +24,9 @@ export default function ContactPage() {
       <main id="main">
         <PageHero
           variant="panel"
-          eyebrow="Contact & tours"
+          eyebrow="Contact"
           title="Let's talk."
-          intro="Whether you're planning ahead or need care this week, we're glad to help. Call, email, or send a message and we'll get back to you."
+          intro="Referral partners, families and prospective residents are all welcome to get in touch. Call, email or send a message and we'll get back to you."
         >
           <ul className="grid gap-3">
             {cards.map(([Icon, label, value, href, note]) => {
@@ -61,15 +61,24 @@ export default function ContactPage() {
           <div>
             <SectionHeading
               eyebrow="Send a message"
-              title="Book a tour or ask a question."
-              intro="Tell us a little about who the care is for. There's no obligation, and we'll never pass your details on."
+              title="Ask about a referral, an opening or a tour."
+              intro="Tell us who you are and how we can help. Please keep health details out of the form; we'll collect them securely."
             />
             <div className="mt-10 rounded-3xl bg-ink p-8 text-paper on-ink">
-              <p className="font-display text-2xl">Need care urgently?</p>
-              <p className="mt-2 text-paper/70">If someone is being discharged from hospital soon, please call rather than write so we can move quickly.</p>
-              <a href={site.phoneHref} className="mt-5 inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 font-bold text-ink hover:bg-paper">
-                <Phone className="h-5 w-5" aria-hidden="true" /> {site.phone}
-              </a>
+              <p className="font-display text-2xl">In a crisis?</p>
+              <p className="mt-2 text-paper/75">
+                This form isn&apos;t monitored around the clock. If you or someone else is in crisis, call or text{" "}
+                <strong className="text-paper">988</strong> ({crisisLine.label}). If there is immediate danger, call{" "}
+                <strong className="text-paper">911</strong>.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a href={crisisLine.call} className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 font-bold text-ink hover:bg-paper">
+                  <Phone className="h-5 w-5" aria-hidden="true" /> Call 988
+                </a>
+                <a href={crisisLine.text} className="inline-flex items-center rounded-full border-2 border-paper/30 px-6 py-3 font-bold hover:border-paper">
+                  Text 988
+                </a>
+              </div>
             </div>
           </div>
           <ContactForm />

@@ -44,19 +44,19 @@ export default function DayInTheHouse() {
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.14em] text-lime">A day here</p>
             <h2 className="mt-4 text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.05]">
-              What a day in the house looks like.
+              What a typical day looks like.
             </h2>
           </div>
           <p className="max-w-lg text-paper/70">
-            Families usually want to know one thing: what will my mother&apos;s or father&apos;s day actually be like? This
-            is a typical one. Times move for each resident; nobody is held to a timetable.
+            Structure is part of treatment. Days follow a steady rhythm of routines, groups, skills practice and time in
+            the community, adjusted to each resident&apos;s plan.
           </p>
         </div>
 
         <p className="mt-12 min-h-[1.65em] text-paper/80" aria-live="polite">
           {now && (
             <>
-              It&apos;s <span className="font-bold text-lime">{now.label}</span> at the house right now. Around
+              It&apos;s <span className="font-bold text-lime">{now.label}</span> at Dependable Care right now. Around
               this time: <span className="font-bold text-paper">{day[now.index].title.toLowerCase()}</span>.
             </>
           )}

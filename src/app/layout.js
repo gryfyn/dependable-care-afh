@@ -1,8 +1,8 @@
 import { Atkinson_Hyperlegible, Young_Serif } from "next/font/google";
 import "./globals.css";
 
-// Atkinson Hyperlegible was designed for low-vision readers; many of the
-// people reading this site are older adults or their worried families.
+// Atkinson Hyperlegible was designed for maximum legibility, which matters for
+// readers under stress or reading on a phone in a hospital corridor.
 const atkinson = Atkinson_Hyperlegible({
   subsets: ["latin"],
   weight: ["400", "700"],
@@ -16,9 +16,9 @@ const youngSerif = Young_Serif({
 });
 
 export const metadata = {
-  title: "Dependable Care | Adult Family Home",
+  title: "Dependable Care | Residential Treatment Facility",
   description:
-    "Dependable Care is an adult family home: a few residents living in a real house, with caregivers there around the clock who know each of them by name.",
+    "Dependable Care is a 24-hour residential treatment facility helping adults living with mental illness stabilize, build life skills and move toward independent living.",
 };
 
 export default function RootLayout({ children }) {

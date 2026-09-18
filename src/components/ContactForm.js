@@ -4,9 +4,10 @@ import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { site } from "@/lib/site";
 
-const reasons = ["Book a tour", "Ask about availability", "Ask about costs", "Something else"];
+const reasons = ["Make a referral", "Ask about openings", "Schedule a tour", "Something else"];
+const roles = ["Case manager or care coordinator", "Hospital or clinic staff", "Family member", "Prospective resident", "Other"];
 
-export default function ContactForm({ defaultReason = "Book a tour" }) {
+export default function ContactForm({ defaultReason = "Make a referral" }) {
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [error, setError] = useState("");
 
@@ -36,7 +37,7 @@ export default function ContactForm({ defaultReason = "Book a tour" }) {
         <CheckCircle2 className="mx-auto h-12 w-12 text-tide" aria-hidden="true" />
         <h3 className="mt-4 text-3xl">Message sent</h3>
         <p className="mx-auto mt-3 max-w-md text-ink-soft">
-          Thank you. We&apos;ll call or email you back to set a time. If it&apos;s urgent, call us on{" "}
+          Thank you. We&apos;ll call or email you back shortly. If it&apos;s urgent, call us on{" "}
           <a href={site.phoneHref} className="font-bold text-tide">{site.phone}</a>.
         </p>
       </div>
@@ -76,17 +77,24 @@ export default function ContactForm({ defaultReason = "Book a tour" }) {
           <input name="email" type="email" autoComplete="email" className={field} />
         </label>
         <label className="block">
-          <span className="font-bold">Who is the care for?</span>
-          <input name="forWhom" placeholder="e.g. My mother, 84" className={field} />
+          <span className="font-bold">I am a…</span>
+          <select name="role" defaultValue="" className={field}>
+            <option value="" disabled>Choose one</option>
+            {roles.map((r) => (
+              <option key={r}>{r}</option>
+            ))}
+          </select>
         </label>
         <label className="block">
-          <span className="font-bold">Best time to visit</span>
-          <input name="when" placeholder="e.g. Weekday afternoons" className={field} />
+          <span className="font-bold">Organization</span>
+          <input name="organization" placeholder="Optional" autoComplete="organization" className={field} />
         </label>
       </div>
       <label className="mt-5 block">
-        <span className="font-bold">Anything we should know?</span>
-        <span className="block text-sm text-ink-soft">Optional. Health needs, mobility, memory, timing.</span>
+        <span className="font-bold">Message</span>
+        <span className="block text-sm text-ink-soft">
+          Please don&apos;t include names, diagnoses or other health information here. We&apos;ll collect those securely when we call you back.
+        </span>
         <textarea name="message" rows={4} className={field} />
       </label>
 

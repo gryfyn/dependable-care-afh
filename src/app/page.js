@@ -8,18 +8,18 @@ import { Check, CtaBand, Eyebrow, SectionHeading } from "@/components/Blocks";
 import { site } from "@/lib/site";
 
 const promises = [
-  ["Awake caregivers, day and night", "Someone is always up and in the house, including overnight."],
-  ["A written care plan for everyone", "Made with the resident and family, and updated as needs change."],
-  ["Home-cooked meals", "Three meals a day from our own kitchen, eaten together at one table."],
-  ["Family always welcome", "Visit, call, or join us for a birthday. You'll always know how they're doing."],
+  ["Awake staff 24/7", "Trained staff on site and awake around the clock, every day of the year."],
+  ["An individual treatment plan", "Built with each resident and their team, and reviewed as they progress."],
+  ["Medication management", "Medications given as prescribed and coordinated with each resident's prescriber."],
+  ["A plan for what comes next", "Skills and support aimed at the most independent setting that fits."],
 ];
 
 const explore = [
-  { href: "/services", title: "Care & services", text: "Personal care, medication, memory care, meals, activities and hospice support.", image: "/images/care-activity.jpg", span: "lg:col-span-3" },
-  { href: "/our-home", title: "Our home", text: "A photo tour of the rooms and garden, and what a day in the house looks like.", image: "/images/living-room.jpg", span: "lg:col-span-3" },
-  { href: "/about", title: "About us", text: "Who we are, what we believe, and how we compare with larger care settings.", image: "/images/couple.jpg", span: "lg:col-span-2" },
-  { href: "/admissions", title: "Admissions", text: "The steps to moving in, ways to pay, and answers to common questions.", image: "/images/family-visit.jpg", span: "lg:col-span-2" },
-  { href: "/contact", title: "Book a tour", text: "Call, email or send a message. We'll show you around.", image: "/images/resident-portrait-2.jpg", span: "md:col-span-2 lg:col-span-2" },
+  { href: "/services", title: "Treatment & services", text: "24-hour support, medication management, mental health support, life skills and transition planning.", image: "/images/group-session.jpg", span: "lg:col-span-3" },
+  { href: "/our-home", title: "Our facility", text: "A photo tour of the building and what a typical day looks like.", image: "/images/living-room.jpg", span: "lg:col-span-3" },
+  { href: "/about", title: "About us", text: "Our approach, our values, and who we serve.", image: "/images/peer-support.jpg", span: "lg:col-span-2" },
+  { href: "/admissions", title: "Referrals", text: "How to refer, what to send, funding, and common questions.", image: "/images/journaling.jpg", span: "lg:col-span-2" },
+  { href: "/contact", title: "Contact us", text: "Call, email or send a message to ask about openings.", image: "/images/resident-woman.jpg", span: "md:col-span-2 lg:col-span-2" },
 ];
 
 export default function HomePage() {
@@ -30,29 +30,30 @@ export default function HomePage() {
         {/* Hero */}
         <section className="on-ink relative overflow-hidden bg-ink text-paper">
           <Image
-            src="/images/hero-caregiver.jpg"
-            alt="A caregiver and an older woman smiling together at home"
+            src="/images/hero-talk.jpg"
+            alt="A staff member and a resident talking together at a table"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[70%_center]"
+            className="object-cover object-[65%_center]"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(95deg,rgba(15,51,64,0.96)_0%,rgba(15,51,64,0.86)_38%,rgba(15,51,64,0.25)_75%,rgba(15,51,64,0.1)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(95deg,rgba(15,51,64,0.96)_0%,rgba(15,51,64,0.86)_38%,rgba(15,51,64,0.3)_75%,rgba(15,51,64,0.15)_100%)]" />
           <div className="relative mx-auto grid min-h-[min(88vh,820px)] max-w-7xl content-center px-5 py-24 sm:px-8">
             <div className="rise max-w-2xl">
               <Eyebrow light>{site.kind}</Eyebrow>
-              <h1 className="mt-6 text-[clamp(3.1rem,8vw,6.2rem)] leading-[0.96]">
-                A house,
+              <h1 className="mt-6 text-[clamp(3rem,7.5vw,5.8rem)] leading-[0.98]">
+                Stability first.
                 <br />
-                <span className="text-lime">not a facility.</span>
+                <span className="text-lime">Then the next step.</span>
               </h1>
               <p className="mt-7 max-w-xl text-[1.2rem] text-paper/85">
-                At {site.name}, a few residents share a real home. Caregivers are there day and night, and they know
-                each person by name, by habit and by how they take their coffee.
+                {site.name} is a 24-hour residential treatment facility for adults living with mental illness. We
+                provide structure, support and skills in a home-like setting, so residents can get well and move
+                toward living more independently.
               </p>
               <div className="mt-10 flex flex-wrap gap-3">
-                <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-lime px-8 py-4 font-bold text-ink hover:bg-paper">
-                  Book a tour
+                <Link href="/admissions" className="inline-flex items-center gap-2 rounded-full bg-lime px-8 py-4 font-bold text-ink hover:bg-paper">
+                  Make a referral
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </Link>
                 <a href={site.phoneHref} className="inline-flex items-center gap-2 rounded-full border-2 border-paper/35 px-8 py-4 font-bold hover:border-paper">
@@ -76,30 +77,30 @@ export default function HomePage() {
           </ul>
         </section>
 
-        {/* What an adult family home is */}
+        {/* What a residential treatment facility is */}
         <section className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:py-32">
           <Reveal className="relative">
             <div className="relative aspect-[4/5] w-[82%] overflow-hidden rounded-[2rem]">
-              <Image src="/images/house-exterior.jpg" alt="Craftsman-style house with a front porch" fill sizes="(min-width: 1024px) 480px, 80vw" className="object-cover" />
+              <Image src="/images/group-session.jpg" alt="A small group meeting in a bright room" fill sizes="(min-width: 1024px) 480px, 80vw" className="object-cover" />
             </div>
             <div className="absolute bottom-[-8%] right-0 aspect-square w-[48%] overflow-hidden rounded-[1.5rem] border-8 border-mist">
-              <Image src="/images/living-room.jpg" alt="Bright living room" fill sizes="(min-width: 1024px) 300px, 45vw" className="object-cover" />
+              <Image src="/images/life-skills-cooking.jpg" alt="A resident cooking in a kitchen" fill sizes="(min-width: 1024px) 300px, 45vw" className="object-cover" />
             </div>
           </Reveal>
           <Reveal delay={120}>
             <SectionHeading
               eyebrow="What we are"
-              title="Care in a home, not a building full of hallways."
-              intro="An adult family home is a licensed residential home where a small number of adults live together and get the care they need, with staff on hand around the clock."
+              title="Between the hospital and home."
+              intro="A residential treatment facility is a licensed, 24-hour setting for adults who need more support than they can get living on their own, but don't need a hospital."
             />
             <ul className="mt-8 space-y-4 text-[1.05rem]">
-              <Check>Only a handful of residents, so nobody gets lost in the crowd.</Check>
-              <Check>The same caregivers every week, who learn each person&apos;s habits and moods.</Check>
-              <Check>Real bedrooms, a living room, a kitchen and a garden: the rhythms of home.</Check>
-              <Check>Often a fraction of the cost of a nursing home, with far more one-to-one time.</Check>
+              <Check>A safe, structured place to stabilize after a hospital stay or crisis.</Check>
+              <Check>Daily support with medications, routines and mental health goals.</Check>
+              <Check>Practical skills for cooking, budgeting, appointments and daily life.</Check>
+              <Check>A clear plan toward supported housing or living independently.</Check>
             </ul>
             <Link href="/about" className="mt-9 inline-flex items-center gap-2 font-bold text-tide hover:text-tide-deep">
-              More about us <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              About our approach <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </Reveal>
         </section>
@@ -107,7 +108,7 @@ export default function HomePage() {
         {/* Explore: one card per page, so each page has its own job */}
         <section className="bg-paper">
           <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-            <SectionHeading eyebrow="Find your way" title="Everything you need to decide, one page at a time." />
+            <SectionHeading eyebrow="Find your way" title="For referral partners, families and residents." />
             <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
               {explore.map(({ href, title, text, image, span }, i) => (
                 <li key={href} className={span}>
@@ -132,12 +133,12 @@ export default function HomePage() {
 
         {/* Testimonials — only rendered once real ones are supplied */}
         {site.testimonials.length > 0 && (
-          <section className="bg-paper">
+          <section className="bg-mist">
             <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-              <SectionHeading eyebrow="Families" title="What families tell us." center />
+              <SectionHeading eyebrow="In their words" title="What people tell us." center />
               <ul className="mt-14 grid gap-6 md:grid-cols-3">
                 {site.testimonials.map((t) => (
-                  <li key={t.name} className="flex flex-col rounded-3xl bg-mist p-8">
+                  <li key={t.name} className="flex flex-col rounded-3xl bg-paper p-8">
                     <p className="font-display text-5xl leading-none text-tide" aria-hidden="true">“</p>
                     <blockquote className="mt-2 flex-1 text-[1.05rem]">{t.quote}</blockquote>
                     <p className="mt-6 font-bold">{t.name}</p>

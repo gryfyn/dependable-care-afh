@@ -7,29 +7,37 @@ import { site } from "@/lib/site";
 
 export const metadata = {
   title: "About us | Dependable Care",
-  description: "Who we are, what we believe about care, and how an adult family home compares with assisted living and nursing homes.",
+  description: "Dependable Care's recovery-focused approach to residential mental health treatment, our values, who we serve and how we compare with other settings.",
 };
 
 const values = [
-  ["Dignity", "Residents are adults with their own history, tastes and opinions. We ask, we listen, and we never talk over them."],
-  ["Consistency", "The same faces, the same routines, the same standards on a Sunday night as on a Monday morning."],
-  ["Honesty", "If something happens, you hear it from us first. If we can't meet a need, we tell you and help you plan."],
-  ["Warmth", "This is their home. It should feel like one: noise from the kitchen, photos on the walls, somebody to talk to."],
+  ["Dignity", "Residents are adults making their own choices. We listen, we explain, and we never talk down to anyone."],
+  ["Recovery", "We believe people get better. Every plan is built around a person's own goals and strengths, not just their diagnosis."],
+  ["Safety", "Calm, predictable routines, trained staff on site 24 hours a day and clear plans for difficult moments."],
+  ["Trauma-informed care", "Many residents have been through a lot. We work to build trust, offer choice and avoid re-traumatizing anyone."],
+];
+
+const serve = [
+  "Adults 18 and over living with a serious mental illness",
+  "People stepping down from a psychiatric hospital or acute care unit",
+  "People who need a stable place to live while treatment settles",
+  "People with co-occurring substance use who are working on recovery",
+  "People working toward supported housing or living on their own",
 ];
 
 const compare = [
-  ["Residents", "A handful, in one house", "Dozens to hundreds", "Dozens to hundreds"],
-  ["Setting", "A family home in a neighborhood", "Apartment building", "Clinical, hospital-like"],
-  ["Caregiver to resident ratio", "High; care is personal", "Lower; staff cover many residents", "Varies by shift"],
-  ["Same caregivers each day", "Yes", "Often rotating", "Often rotating"],
-  ["Meals", "Cooked in the home, eaten together", "Dining hall", "Tray service"],
-  ["Typical cost", "Usually lower than a nursing home", "Varies widely", "Highest"],
+  ["Setting", "Home-like residential building", "Hospital ward", "Own apartment or shared house"],
+  ["Staff on site", "Awake 24/7", "Nursing and medical staff 24/7", "Visiting staff, not always on site"],
+  ["Medication support", "Given and recorded by staff", "Given by nurses", "Mostly self-managed"],
+  ["Daily structure", "Routine, groups and skills practice", "Clinical schedule", "Resident sets own routine"],
+  ["Community access", "Regular outings and appointments", "Very limited", "Full"],
+  ["Typical goal", "Stabilize, build skills, move on", "Treat an acute crisis", "Live as independently as possible"],
 ];
 
 const team = [
-  ["Provider & owner", "Lives the day-to-day of the home, oversees every care plan and is the person families call."],
-  ["Caregivers", "Trained, background-checked and in the house around the clock, including awake overnight staff."],
-  ["Visiting professionals", "Doctors, nurses, hospice teams, therapists and pharmacists who work alongside us."],
+  ["Program leadership", "Oversees the program, each resident's treatment plan, and our work with referral partners."],
+  ["Residential staff", "Trained, background-checked and on site around the clock. They give medications, run groups and teach daily living skills."],
+  ["Treatment partners", "Case managers, therapists, psychiatric prescribers, nurses and peer support specialists who work alongside us."],
 ];
 
 export default function AboutPage() {
@@ -40,44 +48,45 @@ export default function AboutPage() {
         <PageHero
           variant="split"
           eyebrow="About us"
-          title="Small on purpose."
-          intro="We keep the home small so every resident is known, not managed. That one decision shapes everything else we do."
-          image="/images/couple.jpg"
-          alt="An older couple sharing a moment at home"
+          title="Recovery is possible. We help build it."
+          intro={`${site.name} gives adults living with mental illness a safe, structured place to stabilize, learn the skills for everyday life, and plan the next step.`}
+          image="/images/peer-support.jpg"
+          alt="Two people talking together on a bench outdoors"
         />
 
         <section className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:py-32">
           <Reveal>
             <SectionHeading
-              eyebrow="Our story"
-              title={site.founded ? `Caring for families since ${site.founded}.` : "Why we opened our doors."}
+              eyebrow="Our approach"
+              title={site.founded ? `Supporting recovery since ${site.founded}.` : "Structure, skills and respect."}
             />
             <div className="mt-6 space-y-5 text-[1.08rem] text-ink-soft">
               <p>
-                {site.name} began with a simple belief: when someone can no longer live on their own, they still
-                deserve a home. Not a room at the end of a long corridor, but a house with a kitchen, a garden and
-                people who notice when they&apos;re having a bad day.
+                Leaving a hospital, or coming through a crisis, is a fragile time. What most people need is a steady
+                place to land: somewhere safe, with people on hand day and night, and a routine that makes each day a
+                little easier than the last.
               </p>
               <p>
-                We care for a small group of adults, many of them in their eighties and nineties, some living with
-                dementia, some recovering from a hospital stay, some needing help at the end of life. Each has their
-                own room, their own routine and their own care plan.
+                At {site.name}, every resident has an individual treatment plan, built with them and their treatment
+                team. Staff help with medications and daily routines, run skills groups, and make time for one-to-one
+                support. Residents practice cooking, budgeting and getting to appointments, the things that make
+                independent living work.
               </p>
               <p>
-                Families tell us the difference is simple: they can call at any hour and speak to someone who knows
-                their mom or dad well.
+                From the first day, we plan for what comes next, whether that&apos;s supported housing, an apartment
+                or another community setting.
               </p>
             </div>
           </Reveal>
           <Reveal delay={120} className="grid grid-cols-2 gap-4">
             <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-[2rem]">
-              <Image src="/images/care-activity.jpg" alt="A caregiver helping residents with an activity at the table" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+              <Image src="/images/group-session.jpg" alt="A small group meeting in a bright room" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
             </div>
             <div className="relative aspect-square overflow-hidden rounded-[1.5rem]">
-              <Image src="/images/resident-portrait.jpg" alt="Smiling older woman" fill sizes="(min-width: 1024px) 280px, 50vw" className="object-cover" />
+              <Image src="/images/resident-man.jpg" alt="A smiling young man" fill sizes="(min-width: 1024px) 280px, 50vw" className="object-cover" />
             </div>
             <div className="relative aspect-square overflow-hidden rounded-[1.5rem]">
-              <Image src="/images/cooking.jpg" alt="Family cooking together in a home kitchen" fill sizes="(min-width: 1024px) 280px, 50vw" className="object-cover" />
+              <Image src="/images/art.jpg" alt="Painting with watercolors" fill sizes="(min-width: 1024px) 280px, 50vw" className="object-cover" />
             </div>
           </Reveal>
         </section>
@@ -99,65 +108,84 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* Who we serve */}
+        <section className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:py-32">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Who we serve"
+              title="Adults who need more support than living alone allows."
+              intro="Every referral is looked at individually. If we're not the right fit, we'll say so and help point you elsewhere."
+            />
+            <ul className="mt-8 space-y-4 text-[1.05rem]">
+              {serve.map((s) => (
+                <Check key={s}>{s}</Check>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={120} className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+            <Image src="/images/resident-woman.jpg" alt="A young woman smiling outdoors" fill sizes="(min-width: 1024px) 500px, 100vw" className="object-cover" />
+          </Reveal>
+        </section>
+
         {/* Comparison */}
-        <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-          <SectionHeading
-            eyebrow="Choosing care"
-            title="How an adult family home compares."
-            intro="Every family's situation is different. Here's a plain comparison to help you weigh up the options."
-          />
-          <div className="mt-12 overflow-x-auto rounded-3xl border border-line bg-paper">
-            <table className="w-full min-w-[720px] text-left">
-              <caption className="sr-only">Adult family home compared with assisted living and nursing homes</caption>
-              <thead>
-                <tr className="border-b border-line">
-                  <th scope="col" className="p-5 text-sm font-bold uppercase tracking-[0.1em] text-ink-soft"><span className="sr-only">Feature</span></th>
-                  <th scope="col" className="bg-ink p-5 font-display text-lg font-normal text-lime">Adult family home</th>
-                  <th scope="col" className="p-5 font-display text-lg font-normal">Assisted living</th>
-                  <th scope="col" className="p-5 font-display text-lg font-normal">Nursing home</th>
-                </tr>
-              </thead>
-              <tbody>
-                {compare.map(([label, afh, al, nh]) => (
-                  <tr key={label} className="border-b border-line last:border-0">
-                    <th scope="row" className="p-5 font-bold">{label}</th>
-                    <td className="bg-tide/8 p-5 font-bold text-tide-deep">{afh}</td>
-                    <td className="p-5 text-ink-soft">{al}</td>
-                    <td className="p-5 text-ink-soft">{nh}</td>
+        <section className="bg-paper">
+          <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+            <SectionHeading
+              eyebrow="Levels of care"
+              title="Where residential treatment fits."
+              intro="Residential treatment sits between hospital care and living in the community. Here's how the settings compare."
+            />
+            <div className="mt-12 overflow-x-auto rounded-3xl border border-line bg-paper">
+              <table className="w-full min-w-[760px] text-left">
+                <caption className="sr-only">Residential treatment compared with psychiatric hospital and supported housing</caption>
+                <thead>
+                  <tr className="border-b border-line">
+                    <th scope="col" className="p-5"><span className="sr-only">Feature</span></th>
+                    <th scope="col" className="p-5 font-display text-lg font-normal">Psychiatric hospital</th>
+                    <th scope="col" className="bg-ink p-5 font-display text-lg font-normal text-lime">Residential treatment</th>
+                    <th scope="col" className="p-5 font-display text-lg font-normal">Supported housing</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {compare.map(([label, rtf, hosp, housing]) => (
+                    <tr key={label} className="border-b border-line last:border-0">
+                      <th scope="row" className="p-5 font-bold">{label}</th>
+                      <td className="p-5 text-ink-soft">{hosp}</td>
+                      <td className="bg-tide/8 p-5 font-bold text-tide-deep">{rtf}</td>
+                      <td className="p-5 text-ink-soft">{housing}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 
         {/* Team */}
-        <section className="bg-paper">
-          <div className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:py-32">
-            <Reveal className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
-              <Image src="/images/care-nurse.jpg" alt="A caregiver talking with an older woman" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
-            </Reveal>
-            <Reveal delay={120}>
-              <SectionHeading eyebrow="Our team" title="The people in the house." />
-              <ul className="mt-10 space-y-8">
-                {team.map(([title, text]) => (
-                  <li key={title} className="border-l-4 border-tide pl-6">
-                    <h3 className="text-[1.5rem]">{title}</h3>
-                    <p className="mt-2 text-ink-soft">{text}</p>
-                  </li>
-                ))}
-              </ul>
-              <ul className="mt-10 grid gap-3 sm:grid-cols-2">
-                <Check>State background checks</Check>
-                <Check>CPR and first aid trained</Check>
-                <Check>Dementia care training</Check>
-                <Check>Ongoing annual training</Check>
-              </ul>
-            </Reveal>
-          </div>
+        <section className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:py-32">
+          <Reveal className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+            <Image src="/images/one-to-one.jpg" alt="A staff member meeting one-to-one with a resident" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+          </Reveal>
+          <Reveal delay={120}>
+            <SectionHeading eyebrow="Our team" title="The people behind the program." />
+            <ul className="mt-10 space-y-8">
+              {team.map(([title, text]) => (
+                <li key={title} className="border-l-4 border-tide pl-6">
+                  <h3 className="text-[1.5rem]">{title}</h3>
+                  <p className="mt-2 text-ink-soft">{text}</p>
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-10 grid gap-3 sm:grid-cols-2">
+              <Check>State background checks</Check>
+              <Check>CPR and first aid certified</Check>
+              <Check>Medication administration training</Check>
+              <Check>De-escalation and crisis training</Check>
+            </ul>
+          </Reveal>
         </section>
 
-        <CtaBand title="Meet us in person." text="Come for a tour, meet the caregivers and see a normal day in the house." />
+        <CtaBand title="Want to know more about our program?" text="Call us, or visit with a resident or client you're working with." />
       </main>
       <Footer />
     </>
