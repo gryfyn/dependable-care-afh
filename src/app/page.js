@@ -1,333 +1,240 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import { Phone } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import {
-  Activity,
-  HeartHandshake,
-  Home,
-  ShieldCheck,
-  Sparkles,
-  Stethoscope,
-  Users,
-  Utensils,
-} from "lucide-react";
+import DayInTheHouse from "@/components/DayInTheHouse";
+import VisitForm from "@/components/VisitForm";
+import { fullAddress, site } from "@/lib/site";
 
-const services = [
+const differences = [
+  ["A handful of residents", "Not a wing or a floor. Everyone lives under one roof and eats at one table."],
+  ["The same faces every shift", "Residents aren't passed between rotating staff. Caregivers know each person's routines, moods and preferences."],
+  ["A real neighborhood house", "Bedrooms, a sitting room, a kitchen that smells of dinner, a garden out back."],
+];
+
+const care = [
   {
-    icon: HeartHandshake,
-    title: "Personal Care",
-    text: "Respectful help with bathing, dressing, grooming, mobility, meals, and daily routines.",
+    heading: "Everyday living",
+    items: ["Bathing, dressing and grooming", "Help getting around, transfers and walkers", "Toileting and continence care", "Laundry and a clean, tidy room"],
   },
   {
-    icon: Stethoscope,
-    title: "Health Oversight",
-    text: "Medication reminders, wellness observation, care coordination, and family updates.",
+    heading: "Health",
+    items: ["Medications given and recorded on time", "Watching for changes and telling you about them", "Working with doctors, nurses and pharmacies", "Rides and paperwork for appointments"],
   },
   {
-    icon: Utensils,
-    title: "Meals & Comfort",
-    text: "Home-style meals, snacks, hydration support, laundry, housekeeping, and a clean setting.",
-  },
-  {
-    icon: Activity,
-    title: "Daily Engagement",
-    text: "Conversation, activities, gentle movement, outdoor time, and meaningful companionship.",
+    heading: "Food and company",
+    items: ["Three cooked meals a day, plus snacks", "Special diets and texture-modified food", "Garden time, music, games and conversation", "Birthdays and holidays, celebrated properly"],
   },
 ];
 
-const photos = [
-  ["/assets/community.jpeg", "Warm community"],
-  ["/assets/dining.png", "Home-style meals"],
-  ["/assets/sittingroom.jpeg", "Shared living space"],
-  ["/assets/bedroom.png", "Comfortable bedroom"],
+const rooms = [
+  { src: "/assets/sittingroom.jpeg", alt: "Sitting room with sofas and armchairs", caption: "The sitting room", tall: true },
+  { src: "/assets/dining.png", alt: "Dining table set for a meal", caption: "The dining table, where every meal is eaten", tall: true },
+  { src: "/assets/bedroom.png", alt: "A resident's bedroom with a made bed", caption: "A resident's bedroom", tall: true },
 ];
 
 const steps = [
-  ["1", "Start the conversation", "Tell us about your loved one's needs, routines, preferences, and care goals."],
-  ["2", "Tour the home", "Walk through the spaces, meet the team, and ask detailed questions about daily life."],
-  ["3", "Create a care plan", "We shape support around health needs, personal habits, family expectations, and comfort."],
-  ["4", "Move in with support", "Our team helps make the transition calm, familiar, and well communicated."],
+  ["Call us", "Tell us about the person who needs care. We'll be honest if we're not the right fit."],
+  ["Visit the house", "See the rooms, meet the caregivers, stay for a cup of coffee."],
+  ["Plan the care together", "We write down routines, health needs and preferences with you before anything is decided."],
+  ["Move in", "We help with the move and call you in the first days to tell you how it's going."],
 ];
-
-function Eyebrow({ children, light = false }) {
-  return (
-    <p
-      className={`mb-5 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.16em] ${
-        light ? "text-white/55" : "text-primary"
-      }`}
-    >
-      <span className={`h-px w-8 ${light ? "bg-accent" : "bg-primary"}`} />
-      {children}
-    </p>
-  );
-}
-
-function SectionTitle({ children, light = false }) {
-  return (
-    <h2
-      className={`font-serif text-[clamp(2.2rem,5vw,4.4rem)] font-light leading-[1.02] ${
-        light ? "text-white" : "text-secondary"
-      }`}
-    >
-      {children}
-    </h2>
-  );
-}
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <>
       <Header />
-
-      <main id="home">
-        <section className="relative -mt-[76px] min-h-[calc(100vh+76px)] overflow-hidden md:-mt-[112px] md:min-h-[calc(100vh+112px)]">
-          <Image
-            src="/assets/patio.jpeg"
-            alt="Comfortable outdoor patio at a residential care home"
-            fill
-            sizes="100vw"
-            priority
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-secondary/72" />
-          <div className="absolute inset-0 bg-[linear-gradient(110deg,rgba(12,76,107,0.92),rgba(12,76,107,0.62)_48%,rgba(45,160,154,0.34))]" />
-          <div className="absolute left-0 right-0 top-0 z-10 flex h-[3px]">
-            <span className="flex-1 bg-primary" />
-            <span className="flex-1 bg-accent" />
+      <main id="main">
+        {/* Hero: the claim, and the house that proves it */}
+        <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-12 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:pb-24 lg:pt-16">
+          <div className="rise">
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-tide">
+              {site.kind}
+              {site.founded && ` · Since ${site.founded}`}
+            </p>
+            <h1 className="mt-5 text-[clamp(2.9rem,7.5vw,5.4rem)] leading-[0.98]">
+              A house,
+              <br />
+              not a facility.
+            </h1>
+            <p className="mt-7 max-w-xl text-[1.15rem] text-ink-soft">
+              At {site.name}, a few residents share a real home. Caregivers are there day and night, and they know
+              each person by name, by habit and by how they take their coffee.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a
+                href={site.phoneHref}
+                className="inline-flex items-center gap-2 rounded-full bg-tide px-7 py-4 font-bold text-paper hover:bg-tide-deep"
+              >
+                <Phone className="h-5 w-5" aria-hidden="true" />
+                Call {site.phone}
+              </a>
+              <Link
+                href="#visit"
+                className="inline-flex items-center rounded-full border-2 border-ink/15 px-7 py-4 font-bold hover:border-ink/40"
+              >
+                Book a visit
+              </Link>
+            </div>
           </div>
 
-          <div className="relative z-10 mx-auto grid min-h-[calc(100vh+76px)] max-w-7xl grid-cols-1 content-center gap-10 px-6 pb-16 pt-40 md:min-h-[calc(100vh+112px)] md:px-10 md:pt-48 lg:grid-cols-12 lg:pb-20">
-            <div className="lg:col-span-7">
-              <Eyebrow light>Compassionate care since 2010</Eyebrow>
-              <h1 className="max-w-4xl font-serif text-[clamp(3.2rem,8vw,6.7rem)] font-light leading-[0.98] text-white">
-                Dependable care,
-                <br />
-                <em className="text-accent">peaceful living.</em>
-              </h1>
-              <p className="mt-7 max-w-xl text-base font-light leading-8 text-white/68 sm:text-lg">
-                A residential care home designed around safety, dignity, and the familiar
-                rhythms that help every resident feel known.
-              </p>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Link
-                  href="#contact"
-                  className="bg-primary px-8 py-4 text-[12px] font-bold uppercase tracking-[0.12em] text-white transition hover:bg-primary/90"
-                >
-                  Schedule a Tour
-                </Link>
-                <Link
-                  href="#services"
-                  className="border border-white/30 bg-white/5 px-8 py-4 text-[12px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur transition hover:bg-white/10"
-                >
-                  Explore Care
-                </Link>
-              </div>
+          <figure className="rise [animation-delay:120ms]">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-[2rem]">
+              <Image
+                src="/assets/patio.jpeg"
+                alt="The back patio with a table and chairs, a lawn and trees in blossom behind"
+                fill
+                priority
+                sizes="(min-width: 1024px) 520px, 100vw"
+                className="object-cover object-bottom"
+              />
             </div>
+            <figcaption className="mt-3 text-sm text-ink-soft">The back patio and garden, in spring.</figcaption>
+          </figure>
+        </section>
 
-            <div className="grid grid-cols-2 gap-px self-end bg-white/12 lg:col-span-4 lg:col-start-9">
-              {[
-                ["24/7", "Support available"],
-                ["1:1", "Personal attention"],
-                ["Safe", "Residential setting"],
-                ["Family", "Communication first"],
-              ].map(([value, label]) => (
-                <div key={label} className="bg-secondary/58 p-5 text-white backdrop-blur sm:p-7">
-                  <span className="block font-serif text-4xl font-light text-accent sm:text-5xl">
-                    {value}
-                  </span>
-                  <span className="mt-2 block text-[10px] font-semibold uppercase tracking-[0.12em] text-white/48">
-                    {label}
-                  </span>
+        {/* What an adult family home is */}
+        <section className="border-y border-line bg-paper">
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+            <h2 className="max-w-2xl text-[clamp(1.8rem,3.6vw,2.6rem)] leading-tight">
+              An adult family home is care in a home, not a building full of hallways.
+            </h2>
+            <dl className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
+              {differences.map(([term, detail]) => (
+                <div key={term} className="border-t-2 border-tide pt-5">
+                  <dt className="text-lg font-bold">{term}</dt>
+                  <dd className="mt-2 text-ink-soft">{detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <DayInTheHouse />
+
+        {/* Care */}
+        <section id="care" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.14em] text-tide">Care</p>
+              <h2 className="mt-4 text-[clamp(2.2rem,5vw,3.4rem)] leading-[1.05]">What we help with.</h2>
+              <p className="mt-6 text-ink-soft">
+                Every resident gets a written care plan, made with them and their family, and updated when their
+                needs change. Ask us about anything not on this list.
+              </p>
+            </div>
+            <div className="grid gap-10 sm:grid-cols-3 sm:gap-8">
+              {care.map(({ heading, items }) => (
+                <div key={heading}>
+                  <h3 className="border-b border-line pb-3 text-[1.35rem]">{heading}</h3>
+                  <ul className="mt-4 space-y-3">
+                    {items.map((item) => (
+                      <li key={item} className="flex gap-3">
+                        <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-tide" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="grid grid-cols-2 gap-px bg-border text-center lg:grid-cols-4">
-          {[
-            [ShieldCheck, "Licensed & insured"],
-            [Users, "Family communication"],
-            [Home, "Residential comfort"],
-            [Sparkles, "Clean daily routines"],
-          ].map(([Icon, label]) => (
-            <div key={label} className="bg-white px-5 py-7">
-              <Icon className="mx-auto mb-3 h-6 w-6 text-primary" />
-              <p className="text-[11px] font-bold uppercase tracking-[0.13em] text-secondary/55">
-                {label}
-              </p>
-            </div>
-          ))}
-        </section>
-
-        <section className="grid grid-cols-1 gap-px bg-border lg:grid-cols-2">
-          <div className="bg-white px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
-            <Eyebrow>Welcome home</Eyebrow>
-            <SectionTitle>
-              Care that feels personal,
-              <br />
-              because it is.
-            </SectionTitle>
-            <p className="mt-7 max-w-xl text-[15px] leading-8 text-secondary/58">
-              Dependable Care combines professional oversight with the calm pace of a
-              real home. Residents receive help with daily needs while keeping room for
-              personal routines, privacy, conversation, and family connection.
-            </p>
-            <Link
-              href="#admissions"
-              className="mt-8 inline-flex border-b border-primary pb-1 text-[12px] font-bold uppercase tracking-[0.12em] text-primary"
-            >
-              Learn about admissions
-            </Link>
-          </div>
-          <div className="relative min-h-[420px] overflow-hidden">
-            <Image
-              src="/assets/community.jpeg"
-              alt="Caregiver spending time with residents"
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover transition duration-700 hover:scale-105"
-            />
-          </div>
-        </section>
-
-        <section id="services" className="bg-muted px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
+        {/* The house */}
+        <section id="house" className="bg-paper">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+            <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <Eyebrow>Everyday support</Eyebrow>
-                <SectionTitle>
-                  Thoughtful care for
-                  <br />
-                  daily life.
-                </SectionTitle>
+                <p className="text-sm font-bold uppercase tracking-[0.14em] text-tide">The house</p>
+                <h2 className="mt-4 text-[clamp(2.2rem,5vw,3.4rem)] leading-[1.05]">Have a look around.</h2>
               </div>
-              <p className="self-end text-[15px] leading-8 text-secondary/55">
-                Services are shaped around the resident, not a template. We focus on
-                practical assistance, health awareness, comfort, and meaningful days.
-              </p>
+              <p className="max-w-sm text-ink-soft">Better still, come and see it. Visits are welcome.</p>
             </div>
 
-            <div className="grid grid-cols-1 gap-px bg-border md:grid-cols-2 lg:grid-cols-4">
-              {services.map(({ icon: Icon, title, text }, index) => (
-                <article key={title} className="group bg-white p-7 transition hover:bg-background lg:p-9">
-                  <span className="mb-8 block font-serif text-4xl font-light text-primary/55">
-                    0{index + 1}
-                  </span>
-                  <Icon className="mb-5 h-7 w-7 text-accent" />
-                  <h3 className="font-serif text-2xl font-normal text-secondary">{title}</h3>
-                  <p className="mt-4 text-sm leading-7 text-secondary/56">{text}</p>
-                  <span className="mt-8 block h-0.5 w-10 bg-primary transition-all group-hover:w-full" />
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="grid h-[240px] grid-cols-2 gap-px overflow-hidden bg-border md:h-[320px] lg:grid-cols-4">
-          {photos.map(([src, label]) => (
-            <figure key={label} className="group relative overflow-hidden">
-              <Image
-                src={src}
-                alt={label}
-                fill
-                sizes="(min-width: 1024px) 25vw, 50vw"
-                className="object-cover transition duration-700 group-hover:scale-105"
-              />
-              <figcaption className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-secondary/80 to-transparent p-5 text-[10px] font-bold uppercase tracking-[0.12em] text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">
-                {label}
+            <figure className="mt-12">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] md:aspect-[16/8]">
+                <Image
+                  src="/assets/community.jpeg"
+                  alt="Caregivers and residents in matching holiday shirts around the dining table"
+                  fill
+                  sizes="(min-width: 1152px) 1088px, 100vw"
+                  className="object-cover object-[50%_45%]"
+                />
+              </div>
+              <figcaption className="mt-3 text-sm text-ink-soft">
+                December at the dining table: caregivers and residents in matching holiday shirts.
               </figcaption>
             </figure>
-          ))}
-        </section>
 
-        <section className="relative overflow-hidden bg-secondary px-6 py-20 text-white sm:px-10 lg:px-16 lg:py-28">
-          <Image
-            src="/assets/sittingroom.jpeg"
-            alt="Comfortable shared living space"
-            fill
-            sizes="100vw"
-            className="object-cover opacity-20"
-          />
-          <div className="absolute inset-0 bg-secondary/78" />
-          <div className="relative mx-auto max-w-4xl text-center">
-            <div className="mx-auto mb-8 h-px w-12 bg-accent/60" />
-            <blockquote className="font-serif text-[clamp(1.7rem,4vw,3.6rem)] font-light leading-tight">
-              A calm home environment where dependable support and genuine
-              relationship work together.
-            </blockquote>
-            <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.16em] text-white/42">
-              Dependable Care Residential Center
-            </p>
-          </div>
-        </section>
-
-        <section id="admissions" className="grid grid-cols-1 gap-px bg-border lg:grid-cols-2">
-          <div className="bg-muted px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
-            <Eyebrow>Admission process</Eyebrow>
-            <SectionTitle>
-              Getting started
-              <br />
-              is simple.
-            </SectionTitle>
-            <div className="mt-10">
-              {steps.map(([number, title, text]) => (
-                <div key={number} className="flex gap-5 border-b border-secondary/10 py-6 first:pt-0 last:border-b-0">
-                  <span className="w-10 shrink-0 font-serif text-4xl font-light leading-none text-primary">
-                    {number}.
-                  </span>
-                  <div>
-                    <h3 className="font-semibold text-secondary">{title}</h3>
-                    <p className="mt-2 text-sm leading-7 text-secondary/55">{text}</p>
+            <div className="mt-8 grid gap-6 sm:grid-cols-3">
+              {rooms.map((room) => (
+                <figure key={room.src}>
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-2xl">
+                    <Image src={room.src} alt={room.alt} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover" />
                   </div>
-                </div>
+                  <figcaption className="mt-3 text-sm text-ink-soft">{room.caption}</figcaption>
+                </figure>
               ))}
             </div>
           </div>
+        </section>
 
-          <div id="contact" className="bg-white px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
-            <Eyebrow>Reach us</Eyebrow>
-            <SectionTitle>
-              Start with a
-              <br />
-              conversation.
-            </SectionTitle>
-            <p className="mt-7 text-[15px] leading-8 text-secondary/55">
-              Contact us to schedule a tour, discuss care needs, or ask whether
-              Dependable Care is the right fit for your family.
-            </p>
+        {/* Admissions summary — a real sequence, so it is numbered */}
+        <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+          <p className="text-sm font-bold uppercase tracking-[0.14em] text-tide">Moving in</p>
+          <h2 className="mt-4 max-w-2xl text-[clamp(2.2rem,5vw,3.4rem)] leading-[1.05]">
+            From first call to moving in, in four steps.
+          </h2>
+          <ol className="mt-12 grid gap-8 md:grid-cols-4">
+            {steps.map(([title, text], i) => (
+              <li key={title}>
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ink font-display text-lg text-lime">
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 text-[1.3rem]">{title}</h3>
+                <p className="mt-2 text-ink-soft">{text}</p>
+              </li>
+            ))}
+          </ol>
+          <Link href="/admissions" className="mt-10 inline-block font-bold text-tide underline underline-offset-4 hover:text-tide-deep">
+            Admissions, costs and common questions
+          </Link>
+        </section>
 
-            <div className="mt-9 border border-border">
-              {[
-                ["Phone", "(123) 456-7890", "tel:1234567890"],
-                ["Email", "info@dependablecare.com", "mailto:info@dependablecare.com"],
-                ["Visit", "123 Care Lane, Comfort City, CA 90210", "#home"],
-              ].map(([label, value, href]) => (
-                <a
-                  key={label}
-                  href={href}
-                  className="grid grid-cols-[92px_1fr] border-b border-border last:border-b-0 hover:bg-muted/50"
-                >
-                  <span className="border-r border-border px-4 py-4 text-[10px] font-bold uppercase tracking-[0.12em] text-secondary/34">
-                    {label}
-                  </span>
-                  <span className="px-5 py-4 text-sm text-secondary/70">{value}</span>
-                </a>
-              ))}
+        {/* Visit */}
+        <section id="visit" className="border-t border-line bg-mist">
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:py-28">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.14em] text-tide">Visit</p>
+              <h2 className="mt-4 text-[clamp(2.2rem,5vw,3.4rem)] leading-[1.05]">Come and see the house.</h2>
+              <p className="mt-6 text-ink-soft">
+                The quickest way is to call. If it&apos;s late, or you&apos;d rather write, leave your details and
+                we&apos;ll call you back.
+              </p>
+              <dl className="mt-8 space-y-5">
+                <div>
+                  <dt className="text-sm font-bold uppercase tracking-[0.12em] text-ink-soft">Phone</dt>
+                  <dd className="mt-1 font-display text-3xl">
+                    <a href={site.phoneHref} className="hover:text-tide">{site.phone}</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-bold uppercase tracking-[0.12em] text-ink-soft">Address</dt>
+                  <dd className="mt-1">{fullAddress}</dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-bold uppercase tracking-[0.12em] text-ink-soft">Visiting</dt>
+                  <dd className="mt-1">{site.visitingHours}</dd>
+                </div>
+              </dl>
             </div>
-
-            <Link
-              href="tel:1234567890"
-              className="mt-8 inline-flex bg-primary px-8 py-4 text-[12px] font-bold uppercase tracking-[0.12em] text-white transition hover:bg-primary/90"
-            >
-              Call to Schedule
-            </Link>
+            <VisitForm />
           </div>
         </section>
       </main>
-
       <Footer />
-    </div>
+    </>
   );
 }

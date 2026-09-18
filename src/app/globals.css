@@ -1,98 +1,89 @@
 @import "tailwindcss";
 
-@theme inline {
-  --color-background: hsl(180 20% 99%);
-  --color-foreground: hsl(200 50% 15%);
+/*
+  Dependable Care palette — pulled from the logo and the house itself.
+  ink    #0F3340  deep fir-blue (logo's darkest wave): text, dark bands
+  tide   #1B7F86  logo teal: links, actions
+  lime   #C6D85B  logo lime: used only on ink, as a highlight
+  mist   #EDF2F0  cool grey-green ground (the dining-room walls)
+  paper  #FFFFFF
+  line   #D3DFDA
+*/
+@theme {
+  --color-ink: #0f3340;
+  --color-ink-soft: #46626b;
+  --color-tide: #1b7f86;
+  --color-tide-deep: #14656b;
+  --color-lime: #c6d85b;
+  --color-mist: #edf2f0;
+  --color-paper: #ffffff;
+  --color-line: #d3dfda;
 
-  --color-card: hsl(0 0% 100%);
-  --color-card-foreground: hsl(200 50% 15%);
-
-  --color-popover: hsl(0 0% 100%);
-  --color-popover-foreground: hsl(200 50% 15%);
-
-  --color-primary: hsl(174 50% 42%);
-  --color-primary-foreground: hsl(0 0% 100%);
-
-  --color-secondary: hsl(200 60% 30%);
-  --color-secondary-foreground: hsl(0 0% 100%);
-
-  --color-muted: hsl(174 30% 95%);
-  --color-muted-foreground: hsl(200 30% 40%);
-
-  --color-accent: hsl(72 60% 60%);
-  --color-accent-foreground: hsl(200 50% 15%);
-
-  --color-destructive: hsl(0 84.2% 60.2%);
-  --color-destructive-foreground: hsl(210 40% 98%);
-
-  --color-border: hsl(174 20% 88%);
-  --color-input: hsl(174 20% 88%);
-  --color-ring: hsl(174 50% 42%);
-
-  --radius: 0.75rem;
-
-  /* Custom tokens */
-  --color-teal: hsl(174 50% 42%);
-  --color-teal-light: hsl(174 40% 85%);
-  --color-navy: hsl(200 60% 30%);
-  --color-lime: hsl(72 60% 60%);
-  --color-lime-light: hsl(72 50% 90%);
+  --font-display: var(--font-young-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-atkinson), "Segoe UI", system-ui, sans-serif;
 }
 
-/* Dark mode via class */
-.dark {
-  --color-background: hsl(200 50% 8%);
-  --color-foreground: hsl(180 20% 98%);
-
-  --color-card: hsl(200 45% 12%);
-  --color-card-foreground: hsl(180 20% 98%);
-
-  --color-popover: hsl(200 45% 12%);
-  --color-popover-foreground: hsl(180 20% 98%);
-
-  --color-primary: hsl(174 50% 50%);
-  --color-primary-foreground: hsl(200 50% 8%);
-
-  --color-secondary: hsl(200 40% 25%);
-  --color-secondary-foreground: hsl(180 20% 98%);
-
-  --color-muted: hsl(200 30% 18%);
-  --color-muted-foreground: hsl(180 15% 65%);
-
-  --color-accent: hsl(72 50% 50%);
-  --color-accent-foreground: hsl(200 50% 8%);
-
-  --color-destructive: hsl(0 62.8% 30.6%);
-  --color-destructive-foreground: hsl(210 40% 98%);
-
-  --color-border: hsl(200 30% 20%);
-  --color-input: hsl(200 30% 20%);
-  --color-ring: hsl(174 50% 50%);
-}
-
-/* Custom gradients and shadows as utilities */
-@layer utilities {
-  .gradient-primary {
-    background: linear-gradient(135deg, hsl(174 50% 42%), hsl(200 60% 30%));
-  }
-  .gradient-accent {
-    background: linear-gradient(135deg, hsl(72 60% 60%), hsl(174 50% 42%));
-  }
-  .gradient-soft {
-    background: linear-gradient(180deg, hsl(180 20% 99%), hsl(174 30% 97%));
-  }
-  .shadow-soft {
-    box-shadow: 0 4px 20px -4px hsl(200 50% 15% / 0.1);
-  }
-  .shadow-card {
-    box-shadow: 0 8px 30px -8px hsl(200 50% 15% / 0.12);
-  }
-  .shadow-elevated {
-    box-shadow: 0 20px 50px -15px hsl(200 50% 15% / 0.15);
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-tide);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.on-ink :focus-visible {
+  outline-color: var(--color-lime);
+}
+
+/* Soft entrance for the hero only. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
