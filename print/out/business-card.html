@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Young+Serif&display=block" rel="stylesheet">
+<style>
+:root{--ink:#0f3340;--soft:#46626b;--tide:#1b7f86;--deep:#14656b;--lime:#c6d85b;--mist:#edf2f0;--line:#d3dfda}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:'Atkinson Hyperlegible',sans-serif;color:var(--ink)}
+.serif{font-family:'Young Serif',Georgia,serif;font-weight:400}
+.ico{width:1em;height:1em;display:block}
+</style>
+<style>
+@page{size:3.5in 2in;margin:0}
+.card{width:3.5in;height:2in;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.band{background:var(--ink);color:#fff;padding:.13in .2in .11in;text-align:center;position:relative}
+.band:after{content:"";position:absolute;left:0;right:0;bottom:0;height:.035in;background:linear-gradient(90deg,var(--tide) 50%,var(--lime) 50%)}
+.band h1{font-size:15.5pt;letter-spacing:.06em;line-height:1.05}
+.band h2{font-size:8.6pt;letter-spacing:.2em;color:var(--lime);font-weight:700;margin-top:.035in}
+.band .ph{display:flex;justify-content:space-between;font-size:7.6pt;margin-top:.075in;color:#e8f0ee}
+.band .ph b{color:#fff}
+.body{flex:1;display:flex;padding:.11in .2in 0;gap:.1in}
+.who{flex:1}
+.who .n{font-size:11pt;padding-bottom:.035in;border-bottom:1.5px solid var(--tide);display:inline-block}
+.who .n span{color:var(--tide)}
+.who ul{list-style:none;margin-top:.065in;font-size:7.4pt;line-height:1.55}
+.who li{display:flex;align-items:center;gap:.05in}
+.who li svg{width:7.5pt;height:7.5pt;color:var(--tide);flex:none}
+.logo{width:.78in;align-self:center}
+.logo img{width:100%;display:block}
+.tag{text-align:center;font-size:7.3pt;color:var(--tide);font-weight:700;padding:.03in 0 .09in;letter-spacing:.02em}
+</style>
+<div class="card">
+  <div class="band">
+    <h1 class="serif">DEPENDABLE CARE</h1>
+    <h2>RESIDENTIAL TREATMENT FACILITY</h2>
+    <div class="ph"><span>Phone &amp; Text: <b>(123) 456-7890</b></span><span>Fax: <b>(123) 456-7891</b></span></div>
+  </div>
+  <div class="body">
+    <div class="who">
+      <div class="n serif">Full Name <span>|</span> Administrator</div>
+      <ul>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>123 Care Lane, Comfort City, OR 00000</li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>info@dependablecare.com</li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>www.dependablecare.com</li>
+      </ul>
+    </div>
+    <div class="logo"><img src="file:///D:/Projects/Dependable%20Care/dependablecare/public/assets/logo-mark.png" alt=""></div>
+  </div>
+  <div class="tag">Stability, Recovery and a Path to Independence</div>
+</div>

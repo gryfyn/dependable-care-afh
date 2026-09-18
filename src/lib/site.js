@@ -10,6 +10,10 @@ export const site = {
   phone: "(123) 456-7890", // TODO: real number
   phoneHref: "tel:+11234567890", // TODO: match phone above
   email: "info@dependablecare.com", // TODO: real inbox that receives tour requests
+  fax: "(123) 456-7891", // TODO: real fax (referral packets are faxed); set null to hide
+
+  // Person named on the business card (print/). TODO: real name and credentials.
+  contact: { name: "Full Name", title: "Administrator" },
 
   address: {
     street: "123 Care Lane", // TODO
