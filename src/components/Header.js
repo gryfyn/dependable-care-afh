@@ -51,9 +51,7 @@ export default function Header() {
       <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link href="/" className="flex items-center gap-3">
-            <span className="relative h-11 w-11 overflow-hidden rounded-full bg-ink">
-              <Image src="/assets/logo.png" alt="" fill sizes="44px" className="scale-125 object-cover" />
-            </span>
+            <Image src="/assets/logo-mark.png" alt="" width={44} height={44} priority className="h-11 w-11" />
             <span className="leading-tight">
               <span className="block whitespace-nowrap font-display text-[1.1rem] sm:text-[1.3rem]">{site.name}</span>
               <span className="block text-[0.8rem] text-ink-soft">{site.kind}</span>

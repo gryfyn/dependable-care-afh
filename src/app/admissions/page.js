@@ -45,12 +45,31 @@ export default function AdmissionsPage() {
       <Header />
       <main id="main">
         <PageHero
+          variant="panel"
           eyebrow="Admissions"
           title="Moving in, without the guesswork."
           intro="Choosing a care home is usually done in a hurry, often after a fall or a hospital stay. Here is exactly what happens, what to bring, and how care is paid for."
-          image="/images/family-visit.jpg"
-          alt="An older woman talking with a visiting family member"
-        />
+        >
+          <div className="on-ink rounded-3xl bg-ink p-8 text-paper sm:p-10">
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-lime">At a glance</p>
+            <dl className="mt-6 space-y-5">
+              {[
+                ["First step", "A phone call, usually 15 minutes"],
+                ["Before move-in", "A tour and a care assessment"],
+                ["Paying for care", "Private pay, Medicaid, insurance or VA"],
+                ["Hospital discharge", "We can often move quickly"],
+              ].map(([k, v]) => (
+                <div key={k} className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-b border-paper/10 pb-4 last:border-0 last:pb-0">
+                  <dt className="text-paper/60">{k}</dt>
+                  <dd className="font-bold">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <a href={site.phoneHref} className="mt-8 inline-flex rounded-full bg-lime px-6 py-3 font-bold text-ink hover:bg-paper">
+              Call {site.phone}
+            </a>
+          </div>
+        </PageHero>
 
         {/* Steps */}
         <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">

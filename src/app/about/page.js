@@ -38,6 +38,7 @@ export default function AboutPage() {
       <Header />
       <main id="main">
         <PageHero
+          variant="split"
           eyebrow="About us"
           title="Small on purpose."
           intro="We keep the home small so every resident is known, not managed. That one decision shapes everything else we do."

@@ -23,28 +23,27 @@ export default function ContactPage() {
       <Header />
       <main id="main">
         <PageHero
+          variant="panel"
           eyebrow="Contact & tours"
           title="Let's talk."
           intro="Whether you're planning ahead or need care this week, we're glad to help. Call, email, or send a message and we'll get back to you."
-          image="/images/resident-portrait-2.jpg"
-          alt="A smiling older woman"
-        />
-
-        <section className="relative z-10 mx-auto -mt-12 max-w-7xl px-5 sm:px-8">
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        >
+          <ul className="grid gap-3">
             {cards.map(([Icon, label, value, href, note]) => {
               const inner = (
-                <>
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-lime">
+                <span className="flex items-center gap-5">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ink text-lime">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
-                  <p className="mt-5 text-sm font-bold uppercase tracking-[0.12em] text-ink-soft">{label}</p>
-                  <p className="mt-1 break-words text-[1.1rem] font-bold">{value}</p>
-                  <p className="mt-1 text-sm text-ink-soft">{note}</p>
-                </>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-bold uppercase tracking-[0.12em] text-ink-soft">{label}</span>
+                    <span className="block text-[1.1rem] font-bold">{value}</span>
+                    <span className="block text-sm text-ink-soft">{note}</span>
+                  </span>
+                </span>
               );
               return (
-                <li key={label} className="rounded-3xl bg-paper p-6 shadow-[0_25px_50px_-30px_rgba(15,51,64,0.35)]">
+                <li key={label} className="rounded-2xl bg-mist px-5 py-4">
                   {href ? (
                     <a href={href} className="block hover:text-tide" {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
                       {inner}
@@ -56,7 +55,7 @@ export default function ContactPage() {
               );
             })}
           </ul>
-        </section>
+        </PageHero>
 
         <section className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:py-28">
           <div>

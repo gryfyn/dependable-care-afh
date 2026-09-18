@@ -105,7 +105,6 @@ export const admissionSteps = [
 ];
 
 export const galleryPhotos = [
-  { src: "/images/house-exterior.jpg", alt: "Craftsman-style house with a front porch", caption: "The house", w: 1800, h: 1200 },
   { src: "/images/living-room.jpg", alt: "Bright living room with sofa and armchairs", caption: "Living room", w: 1800, h: 1200 },
   { src: "/images/bedroom.jpg", alt: "Private bedroom with a made bed and window", caption: "Private bedroom", w: 1800, h: 1200 },
   { src: "/images/dining-room.jpg", alt: "Dining table with chairs in a bright room", caption: "Dining room", w: 1800, h: 1200 },
@@ -114,5 +113,6 @@ export const galleryPhotos = [
   { src: "/images/bathroom.jpg", alt: "Accessible bathroom with grab bars", caption: "Accessible bathroom", w: 1800, h: 1200 },
   { src: "/images/living-room-2.jpg", alt: "Sitting room with a sofa and plants", caption: "Sitting room", w: 1800, h: 1200 },
   { src: "/images/bedroom-2.jpg", alt: "Second bedroom with white bedding", caption: "Bedroom", w: 1800, h: 1200 },
+  { src: "/images/house-exterior-2.jpg", alt: "House with a front garden", caption: "Out front", w: 1800, h: 1200 },
   { src: "/images/bathroom-2.jpg", alt: "Toilet with fold-down grab bars", caption: "Grab bars throughout", w: 1800, h: 1200 },
 ];

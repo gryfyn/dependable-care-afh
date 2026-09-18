@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Accessibility, BedDouble, Flame, ShieldCheck, Trees, Utensils } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import DayInTheHouse from "@/components/DayInTheHouse";
 import Gallery from "@/components/Gallery";
 import Reveal from "@/components/Reveal";
 import { CtaBand, PageHero, SectionHeading } from "@/components/Blocks";
@@ -27,11 +28,12 @@ export default function OurHomePage() {
       <Header />
       <main id="main">
         <PageHero
+          variant="centered"
           eyebrow="Our home"
           title="A real house, made for care."
           intro="Everything families expect from a home, with the safety features care needs quietly built in."
-          image="/images/living-room-2.jpg"
-          alt="A bright sitting room with a sofa and plants"
+          image="/images/house-exterior.jpg"
+          alt="Craftsman-style house with a front porch"
         />
 
         <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-28">
@@ -43,6 +45,8 @@ export default function OurHomePage() {
             <Gallery photos={galleryPhotos} />
           </div>
         </section>
+
+        <DayInTheHouse />
 
         <section className="bg-paper">
           <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">

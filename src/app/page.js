@@ -3,10 +3,8 @@ import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import DayInTheHouse from "@/components/DayInTheHouse";
 import Reveal from "@/components/Reveal";
 import { Check, CtaBand, Eyebrow, SectionHeading } from "@/components/Blocks";
-import { admissionSteps, serviceGroups } from "@/lib/content";
 import { site } from "@/lib/site";
 
 const promises = [
@@ -14,6 +12,14 @@ const promises = [
   ["A written care plan for everyone", "Made with the resident and family, and updated as needs change."],
   ["Home-cooked meals", "Three meals a day from our own kitchen, eaten together at one table."],
   ["Family always welcome", "Visit, call, or join us for a birthday. You'll always know how they're doing."],
+];
+
+const explore = [
+  { href: "/services", title: "Care & services", text: "Personal care, medication, memory care, meals, activities and hospice support.", image: "/images/care-activity.jpg", span: "lg:col-span-3" },
+  { href: "/our-home", title: "Our home", text: "A photo tour of the rooms and garden, and what a day in the house looks like.", image: "/images/living-room.jpg", span: "lg:col-span-3" },
+  { href: "/about", title: "About us", text: "Who we are, what we believe, and how we compare with larger care settings.", image: "/images/couple.jpg", span: "lg:col-span-2" },
+  { href: "/admissions", title: "Admissions", text: "The steps to moving in, ways to pay, and answers to common questions.", image: "/images/family-visit.jpg", span: "lg:col-span-2" },
+  { href: "/contact", title: "Book a tour", text: "Call, email or send a message. We'll show you around.", image: "/images/resident-portrait-2.jpg", span: "md:col-span-2 lg:col-span-2" },
 ];
 
 export default function HomePage() {
@@ -98,66 +104,29 @@ export default function HomePage() {
           </Reveal>
         </section>
 
-        {/* Services preview */}
+        {/* Explore: one card per page, so each page has its own job */}
         <section className="bg-paper">
           <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <SectionHeading eyebrow="Care & services" title="Everything they need, under one roof." />
-              <Link href="/services" className="inline-flex items-center gap-2 rounded-full border-2 border-line px-6 py-3 font-bold hover:border-tide">
-                All services <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {serviceGroups.map((g, i) => (
-                <li key={g.id}>
+            <SectionHeading eyebrow="Find your way" title="Everything you need to decide, one page at a time." />
+            <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+              {explore.map(({ href, title, text, image, span }, i) => (
+                <li key={href} className={span}>
                   <Reveal delay={(i % 3) * 90} className="h-full">
-                    <Link href={`/services#${g.id}`} className="group flex h-full flex-col overflow-hidden rounded-3xl bg-mist transition-shadow hover:shadow-[0_25px_50px_-25px_rgba(15,51,64,0.4)]">
-                      <div className="relative aspect-[16/10] overflow-hidden">
-                        <Image src={g.image} alt="" fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                      </div>
-                      <div className="flex flex-1 flex-col p-7">
-                        <h3 className="text-[1.5rem]">{g.title}</h3>
-                        <p className="mt-2 flex-1 text-ink-soft">{g.summary}</p>
-                        <span className="mt-5 inline-flex items-center gap-2 font-bold text-tide">
-                          Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    <Link href={href} className="group relative flex h-full min-h-[340px] flex-col justify-end overflow-hidden rounded-3xl bg-ink text-paper">
+                      <Image src={image} alt="" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-105" />
+                      <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
+                      <span className="relative p-7 sm:p-8">
+                        <span className="block font-display text-[1.9rem] leading-tight">{title}</span>
+                        <span className="mt-2 block max-w-md text-paper/80">{text}</span>
+                        <span className="mt-5 inline-flex items-center gap-2 font-bold text-lime">
+                          Go to page <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                         </span>
-                      </div>
+                      </span>
                     </Link>
                   </Reveal>
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        <DayInTheHouse />
-
-        {/* Our home preview */}
-        <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Our home"
-                title="Bright rooms, a big kitchen, a garden out back."
-                intro="Private bedrooms residents can make their own, shared rooms for meals and company, and accessible bathrooms throughout."
-              />
-              <Link href="/our-home" className="mt-9 inline-flex items-center gap-2 rounded-full bg-tide px-7 py-4 font-bold text-paper hover:bg-tide-deep">
-                Take the photo tour <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </Link>
-            </Reveal>
-            <Reveal delay={120} className="grid grid-cols-6 grid-rows-[200px_200px] gap-3 sm:grid-rows-[240px_240px] sm:gap-4">
-              {[
-                ["/images/bedroom.jpg", "Private bedroom", "col-span-4 row-span-1"],
-                ["/images/garden.jpg", "Back garden", "col-span-2 row-span-2"],
-                ["/images/dining-room.jpg", "Dining room", "col-span-2 row-span-1"],
-                ["/images/kitchen.jpg", "Kitchen", "col-span-2 row-span-1"],
-              ].map(([src, label, span]) => (
-                <div key={src} className={`relative overflow-hidden rounded-2xl ${span}`}>
-                  <Image src={src} alt={label} fill sizes="(min-width: 1024px) 400px, 60vw" className="object-cover" />
-                  <span className="absolute bottom-3 left-3 rounded-full bg-paper/90 px-3 py-1 text-sm font-bold">{label}</span>
-                </div>
-              ))}
-            </Reveal>
           </div>
         </section>
 
@@ -179,27 +148,6 @@ export default function HomePage() {
             </div>
           </section>
         )}
-
-        {/* Admissions preview */}
-        <section className="border-t border-line bg-mist">
-          <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-            <SectionHeading eyebrow="Moving in" title="From first call to moving in, in four steps." />
-            <ol className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {admissionSteps.map(([title, text], i) => (
-                <li key={title}>
-                  <Reveal delay={i * 90} className="h-full rounded-3xl bg-paper p-7">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ink font-display text-xl text-lime">{i + 1}</span>
-                    <h3 className="mt-5 text-[1.4rem]">{title}</h3>
-                    <p className="mt-2 text-ink-soft">{text}</p>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
-            <Link href="/admissions" className="mt-10 inline-flex items-center gap-2 font-bold text-tide hover:text-tide-deep">
-              Admissions, costs and common questions <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </section>
 
         <CtaBand />
       </main>
