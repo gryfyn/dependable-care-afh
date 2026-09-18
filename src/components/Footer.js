@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1.1fr] lg:py-20">
         <div>
           <Link href="/" className="flex items-center gap-3">
-            <Image src="/assets/logo-mark.png" alt="" width={48} height={48} className="h-12 w-12" />
+            <Image src="/assets/logo-mark.svg" alt="" width={48} height={48} unoptimized className="h-12 w-12" />
             <span>
               <span className="block font-display text-2xl text-paper">{site.name}</span>
               <span className="block text-sm">{site.kind}</span>

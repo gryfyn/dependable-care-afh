@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "print" / "out"
 ICONS = ROOT / "node_modules" / "lucide-react" / "dist" / "esm" / "icons"
 IMG = (ROOT / "public" / "images").as_uri()
-LOGO = (ROOT / "public" / "assets" / "logo-mark.png").as_uri()
+LOGO = (ROOT / "public" / "assets" / "logo-mark.svg").as_uri()  # vector: stays sharp in print
 
 
 # ---------- facts from site.js ----------
@@ -93,12 +93,12 @@ card = HEAD + f"""
 .band .ph b{{color:#fff}}
 .body{{flex:1;display:flex;padding:.11in .2in 0;gap:.1in}}
 .who{{flex:1}}
-.who .n{{font-size:11pt;padding-bottom:.035in;border-bottom:1.5px solid var(--tide);display:inline-block}}
+.who .n{{font-size:10.5pt;white-space:nowrap;padding-bottom:.035in;border-bottom:1.5px solid var(--tide);display:inline-block}}
 .who .n span{{color:var(--tide)}}
 .who ul{{list-style:none;margin-top:.065in;font-size:7.4pt;line-height:1.55}}
 .who li{{display:flex;align-items:center;gap:.05in}}
 .who li svg{{width:7.5pt;height:7.5pt;color:var(--tide);flex:none}}
-.logo{{width:.78in;align-self:center}}
+.logo{{width:.84in;flex:none;align-self:center}}
 .logo img{{width:100%;display:block}}
 .tag{{text-align:center;font-size:7.3pt;color:var(--tide);font-weight:700;padding:.03in 0 .09in;letter-spacing:.02em}}
 </style>
@@ -177,7 +177,7 @@ p,li{{font-size:10pt;line-height:1.5}}
 .crisis b{{color:var(--lime)}}
 .cover{{background:#fff;display:flex;flex-direction:column}}
 .brand{{text-align:center;padding:.26in .2in .16in}}
-.brand img{{width:.85in;display:block;margin:0 auto .06in}}
+.brand img{{width:1.1in;display:block;margin:0 auto .06in}}
 .brand h1{{font-family:'Young Serif',serif;font-weight:400;font-size:20pt;letter-spacing:.05em;color:var(--ink)}}
 .brand h2{{font-size:10.5pt;letter-spacing:.2em;color:var(--tide);font-weight:700;margin-top:.04in}}
 .hero{{height:3.35in;position:relative}}
