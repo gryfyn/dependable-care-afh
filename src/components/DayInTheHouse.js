@@ -1,19 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { day } from "@/lib/content";
 import { site } from "@/lib/site";
-
-// A typical day, in the order it happens. `from` is the hour (24h) each part begins.
-const day = [
-  { from: 6, time: "6:30 am", title: "Slow mornings", text: "Help with washing, dressing and getting ready, at each person's own pace. Nobody is woken to fit a schedule." },
-  { from: 8, time: "8:00 am", title: "Breakfast and morning medications", text: "Cooked in the kitchen and eaten at the dining table. Medications are given and recorded at the same time every day." },
-  { from: 10, time: "10:00 am", title: "Out to the garden", text: "Weather permitting, a walk round the back garden or time on the patio. Indoors, there's music, puzzles and conversation." },
-  { from: 12, time: "12:30 pm", title: "Lunch together", text: "Home-style meals, planned around diets, allergies and what people actually like to eat." },
-  { from: 14, time: "2:00 pm", title: "Rest, visits, appointments", text: "A quiet afternoon. Families drop by, and we handle transport and notes for doctor's visits." },
-  { from: 17, time: "5:30 pm", title: "Supper and evening medications", text: "The last meal of the day, then TV, phone calls home, or an early night." },
-  { from: 20, time: "8:30 pm", title: "Settling in", text: "Help getting ready for bed. Lights go down when each resident is ready." },
-  { from: 22, time: "Overnight", title: "Someone is always awake", text: "Caregivers are in the house through the night for turns, toileting and anything that comes up." },
-];
 
 function slotFor(hour) {
   let index = day.length - 1;
@@ -50,7 +39,7 @@ export default function DayInTheHouse() {
 
   return (
     <section id="day" className="on-ink bg-ink text-paper">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-end">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.14em] text-lime">A day here</p>
@@ -59,7 +48,7 @@ export default function DayInTheHouse() {
             </h2>
           </div>
           <p className="max-w-lg text-paper/70">
-            Families usually want to know one thing: what will my mother's or father's day actually be like? This
+            Families usually want to know one thing: what will my mother&apos;s or father&apos;s day actually be like? This
             is a typical one. Times move for each resident; nobody is held to a timetable.
           </p>
         </div>
