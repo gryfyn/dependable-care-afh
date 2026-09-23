@@ -7,6 +7,7 @@ Output: print/out/*.html, then render.js writes the PDFs and PNG previews.
 
 import base64
 import io
+import os
 import re
 from pathlib import Path
 
@@ -15,6 +16,14 @@ import qrcode.image.svg
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "print" / "out"
+
+# BLEED=0.125 renders the print-shop version: artwork runs 1/8in past every
+# trim edge so trimming can never leave a white sliver. BLEED=0 is trim size,
+# handy for on-screen review. Set with: BLEED=0 python print/build.py
+BLEED = float(os.environ.get("BLEED", "0.125"))
+SUF = "-bleed" if BLEED else ""
+B = f"{BLEED}in"
+NB = f"-{BLEED}in"
 ICONS = ROOT / "node_modules" / "lucide-react" / "dist" / "esm" / "icons"
 IMG = (ROOT / "public" / "images").as_uri()
 LOGO = (ROOT / "public" / "assets" / "logo-mark.svg").as_uri()  # vector: stays sharp in print
@@ -83,15 +92,16 @@ body{font-family:'Atkinson Hyperlegible',sans-serif;color:var(--ink)}
 # ---------- business card: 3.5 x 2 in ----------
 card = HEAD + f"""
 <style>
-@page{{size:3.5in 2in;margin:0}}
-.card{{width:3.5in;height:2in;overflow:hidden;background:#fff;display:flex;flex-direction:column}}
-.band{{background:var(--ink);color:#fff;padding:.13in .2in .11in;text-align:center;position:relative}}
+@page{{size:{3.5+2*BLEED}in {2+2*BLEED}in;margin:0}}
+.card{{width:{3.5+2*BLEED}in;height:{2+2*BLEED}in;overflow:hidden;background:#fff;display:flex;flex-direction:column;padding:{B} {B} 0}}
+.band{{background:var(--ink);color:#fff;margin:{NB} {NB} 0;padding:calc(.13in + {B}) calc(.2in + {B}) .11in;text-align:center;position:relative}}
 .band:after{{content:"";position:absolute;left:0;right:0;bottom:0;height:.035in;background:linear-gradient(90deg,var(--tide) 50%,var(--lime) 50%)}}
 .band h1{{font-size:15.5pt;letter-spacing:.06em;line-height:1.05}}
 .band h2{{font-size:8.6pt;letter-spacing:.2em;color:var(--lime);font-weight:700;margin-top:.035in}}
 .band .ph{{display:flex;justify-content:space-between;font-size:7.6pt;margin-top:.075in;color:#e8f0ee}}
 .band .ph b{{color:#fff}}
 .body{{flex:1;display:flex;padding:.11in .2in 0;gap:.1in}}
+.who li{{white-space:nowrap}}
 .who{{flex:1}}
 .who .n{{font-size:10.5pt;white-space:nowrap;padding-bottom:.035in;border-bottom:1.5px solid var(--tide);display:inline-block}}
 .who .n span{{color:var(--tide)}}
@@ -100,7 +110,7 @@ card = HEAD + f"""
 .who li svg{{width:7.5pt;height:7.5pt;color:var(--tide);flex:none}}
 .logo{{width:.84in;flex:none;align-self:center}}
 .logo img{{width:100%;display:block}}
-.tag{{text-align:center;font-size:7.3pt;color:var(--tide);font-weight:700;padding:.03in 0 .09in;letter-spacing:.02em}}
+.tag{{text-align:center;font-size:7.3pt;color:var(--tide);font-weight:700;padding:.03in 0 calc(.09in + {B});letter-spacing:.02em}}
 </style>
 <div class="card">
   <div class="band">
@@ -152,15 +162,15 @@ contacts += [("map-pin", "Location", f"{F['street']}, {F['cityline']}"), ("mail"
 
 brochure = HEAD + f"""
 <style>
-@page{{size:11.69in 8.27in;margin:0}}
-.page{{width:11.69in;height:8.27in;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);background:#f7faf8;page-break-after:always;position:relative}}
+@page{{size:{11.69+2*BLEED}in {8.27+2*BLEED}in;margin:0}}
+.page{{width:{11.69+2*BLEED}in;height:{8.27+2*BLEED}in;padding:{B};overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);background:#f7faf8;page-break-after:always;position:relative}}
 .panel{{position:relative;overflow:hidden}}
 h3{{font-family:'Young Serif',serif;font-weight:400;color:var(--ink);font-size:17pt;line-height:1.1}}
 h3:after{{content:"";display:block;width:.55in;height:3px;background:var(--lime);margin-top:.08in}}
 p,li{{font-size:10pt;line-height:1.5}}
 .ph{{background-size:cover;background-position:center}}
 /* page 1 */
-.collage{{display:grid;grid-template-rows:1.15fr 1fr 1.1fr;height:100%;gap:3px;background:#fff}}
+.collage{{margin:{NB} 0 {NB} {NB};display:grid;grid-template-rows:1.15fr 1fr 1.1fr;height:100%;gap:3px;background:#fff}}
 .collage .row{{display:grid;grid-template-columns:1fr 1fr;gap:3px}}
 .contact{{padding:.34in .3in 0}}
 .contact ul{{list-style:none;margin-top:.2in}}
@@ -175,7 +185,7 @@ p,li{{font-size:10pt;line-height:1.5}}
 .qr b{{font-size:11pt}} .qr p{{font-size:9.4pt;color:var(--soft)}}
 .crisis{{margin-top:.18in;background:var(--ink);color:#fff;border-radius:.12in;padding:.12in .16in;font-size:8.8pt;line-height:1.4}}
 .crisis b{{color:var(--lime)}}
-.cover{{background:#fff;display:flex;flex-direction:column}}
+.cover{{margin:{NB} {NB} {NB} 0;padding-top:{B};background:#fff;display:flex;flex-direction:column}}
 .brand{{text-align:center;padding:.26in .2in .16in}}
 .brand img{{width:1.1in;display:block;margin:0 auto .06in}}
 .brand h1{{font-family:'Young Serif',serif;font-weight:400;font-size:20pt;letter-spacing:.05em;color:var(--ink)}}
@@ -185,9 +195,9 @@ p,li{{font-size:10pt;line-height:1.5}}
 .intro{{margin:.42in .3in 0;padding-left:.16in;border-left:4px solid var(--tide)}}
 .intro h4{{font-family:'Young Serif',serif;font-weight:400;font-size:15pt;color:var(--tide)}}
 .intro p{{color:var(--soft);margin-top:.06in}}
-.url{{text-align:center;color:var(--tide);font-weight:700;margin-top:auto;padding-bottom:.25in;font-size:10.5pt}}
+.url{{text-align:center;color:var(--tide);font-weight:700;margin-top:auto;padding-bottom:calc(.25in + {B});font-size:10.5pt}}
 /* page 2 */
-.page.inside{{grid-template-rows:1fr 1.5in}}
+.page.inside{{grid-template-rows:1fr calc(1.5in + {B})}}
 .col{{padding:.32in .28in .1in}}
 .col + .col{{border-left:1px solid var(--line)}}
 .col p{{margin-top:.13in;color:#243f49}}
@@ -205,7 +215,7 @@ p,li{{font-size:10pt;line-height:1.5}}
 .grid div{{text-align:center;font-size:8.6pt;line-height:1.25;color:var(--deep)}}
 .grid .c{{width:.56in;height:.56in;border-radius:50%;border:1.5px solid var(--tide);display:flex;align-items:center;justify-content:center;margin:0 auto .06in;color:var(--ink);background:#fff}}
 .grid .c svg{{width:.27in;height:.27in}}
-.bandrow{{grid-column:1/-1;background:var(--ink);color:#fff;display:grid;grid-template-columns:repeat(3,1fr)}}
+.bandrow{{grid-column:1/-1;margin:0 {NB} {NB};padding:0 {B} {B};background:var(--ink);color:#fff;display:grid;grid-template-columns:repeat(3,1fr)}}
 .bandrow div{{padding:.2in .28in}}
 .bandrow h5{{font-family:'Young Serif',serif;font-weight:400;font-size:13pt}}
 .bandrow h5:after{{content:"";display:block;width:.45in;height:3px;background:var(--lime);margin-top:.06in}}
@@ -213,7 +223,7 @@ p,li{{font-size:10pt;line-height:1.5}}
 .refer b{{font-family:'Young Serif',serif;font-weight:400;font-size:12.5pt;color:var(--ink)}}
 .refer ol{{margin:.08in 0 0 .18in;font-size:9.2pt;line-height:1.5;color:#243f49}}
 .refer ol li{{font-size:9.2pt}}
-.cphoto{{position:absolute;left:0;right:0;bottom:0;height:1.55in}}
+.cphoto{{position:absolute;left:0;right:0;bottom:{NB};height:calc(1.55in + {B})}}
 .bandrow p{{font-size:9pt;line-height:1.45;color:#d7e3e0;margin-top:.08in}}
 </style>
 
@@ -267,7 +277,7 @@ p,li{{font-size:10pt;line-height:1.5}}
 """
 
 OUT.mkdir(parents=True, exist_ok=True)
-(OUT / "business-card.html").write_text(card, encoding="utf-8")
-(OUT / "brochure.html").write_text(brochure, encoding="utf-8")
-print("wrote", OUT / "business-card.html", OUT / "brochure.html")
+(OUT / f"business-card{SUF}.html").write_text(card, encoding="utf-8")
+(OUT / f"brochure{SUF}.html").write_text(brochure, encoding="utf-8")
+print(f"wrote business-card{SUF}.html brochure{SUF}.html  (bleed {BLEED}in)")
 print("facts:", F)

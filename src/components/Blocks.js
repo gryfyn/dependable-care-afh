@@ -109,7 +109,7 @@ export function CtaBand({ title = "Know someone who could be a good fit?", text 
             <Phone className="h-5 w-5" aria-hidden="true" />
             Call {site.phone}
           </a>
-          <Link href="/admissions" className="inline-flex items-center rounded-full border-2 border-paper/30 px-7 py-4 font-bold hover:border-paper">
+          <Link href="/referrals" className="inline-flex items-center rounded-full border-2 border-paper/30 px-7 py-4 font-bold hover:border-paper">
             Make a referral
           </Link>
         </div>

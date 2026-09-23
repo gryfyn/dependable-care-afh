@@ -82,7 +82,7 @@ export default function Header() {
               {site.phone}
             </a>
             <Link
-              href="/admissions"
+              href="/referrals"
               className="hidden whitespace-nowrap rounded-full bg-tide px-5 py-2.5 font-bold text-paper hover:bg-tide-deep md:inline-flex"
             >
               Make a referral
@@ -124,7 +124,7 @@ export default function Header() {
               <a href={site.phoneHref} className="flex items-center justify-center gap-2 rounded-full bg-tide px-6 py-4 font-bold text-paper">
                 <Phone className="h-5 w-5" aria-hidden="true" /> Call {site.phone}
               </a>
-              <Link href="/admissions" className="rounded-full border-2 border-line px-6 py-4 text-center font-bold">
+              <Link href="/referrals" className="rounded-full border-2 border-line px-6 py-4 text-center font-bold">
                 Make a referral
               </Link>
             </div>

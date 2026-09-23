@@ -62,7 +62,7 @@ export default function Footer() {
             </li>
           </ul>
           <Link
-            href="/admissions"
+            href="/referrals"
             className="mt-6 inline-flex rounded-full bg-lime px-6 py-3 font-bold text-ink hover:bg-paper"
           >
             Make a referral

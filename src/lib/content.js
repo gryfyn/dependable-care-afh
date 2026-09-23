@@ -5,8 +5,8 @@ export const nav = [
   ["/", "Home"],
   ["/about", "About"],
   ["/services", "Services"],
-  ["/our-home", "Our facility"],
-  ["/admissions", "Referrals"],
+  ["/our-facility", "Our facility"],
+  ["/referrals", "Referrals"],
   ["/contact", "Contact"],
 ];
 

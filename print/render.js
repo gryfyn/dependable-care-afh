@@ -4,10 +4,13 @@ const path = require("path");
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright");
 
 const out = path.join(__dirname, "out");
+// Bleed (default) renders 1/8in larger on every side; BLEED=0 renders trim size.
+const bleed = process.env.BLEED === undefined ? 0.125 : Number(process.env.BLEED);
+const suf = bleed ? "-bleed" : "";
 const jobs = [
-  { name: "business-card", width: "3.5in", height: "2in", vw: 336, vh: 192, pages: 1 },
-  { name: "brochure", width: "11.69in", height: "8.27in", vw: 1123, vh: 794, pages: 2 },
-];
+  { name: `business-card${suf}`, w: 3.5, h: 2, pages: 1 },
+  { name: `brochure${suf}`, w: 11.69, h: 8.27, pages: 2 },
+].map((j) => ({ ...j, width: `${j.w + 2 * bleed}in`, height: `${j.h + 2 * bleed}in`, vw: Math.round((j.w + 2 * bleed) * 96), vh: Math.round((j.h + 2 * bleed) * 96) }));
 
 (async () => {
   const browser = await chromium.launch();

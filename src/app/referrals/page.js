@@ -40,7 +40,7 @@ const faqs = [
   ["Do you have an opening now?", "Openings change often. Call us for current availability."],
 ];
 
-export default function AdmissionsPage() {
+export default function ReferralsPage() {
   return (
     <>
       <Header />

@@ -16,9 +16,9 @@ const promises = [
 
 const explore = [
   { href: "/services", title: "Treatment & services", text: "24-hour support, medication management, mental health support, life skills and transition planning.", image: "/images/group-session.jpg", span: "lg:col-span-3" },
-  { href: "/our-home", title: "Our facility", text: "A photo tour of the building and what a typical day looks like.", image: "/images/living-room.jpg", span: "lg:col-span-3" },
+  { href: "/our-facility", title: "Our facility", text: "A photo tour of the building and what a typical day looks like.", image: "/images/living-room.jpg", span: "lg:col-span-3" },
   { href: "/about", title: "About us", text: "Our approach, our values, and who we serve.", image: "/images/peer-support.jpg", span: "lg:col-span-2" },
-  { href: "/admissions", title: "Referrals", text: "How to refer, what to send, funding, and common questions.", image: "/images/journaling.jpg", span: "lg:col-span-2" },
+  { href: "/referrals", title: "Referrals", text: "How to refer, what to send, funding, and common questions.", image: "/images/journaling.jpg", span: "lg:col-span-2" },
   { href: "/contact", title: "Contact us", text: "Call, email or send a message to ask about openings.", image: "/images/resident-woman.jpg", span: "md:col-span-2 lg:col-span-2" },
 ];
 
@@ -52,7 +52,7 @@ export default function HomePage() {
                 toward living more independently.
               </p>
               <div className="mt-10 flex flex-wrap gap-3">
-                <Link href="/admissions" className="inline-flex items-center gap-2 rounded-full bg-lime px-8 py-4 font-bold text-ink hover:bg-paper">
+                <Link href="/referrals" className="inline-flex items-center gap-2 rounded-full bg-lime px-8 py-4 font-bold text-ink hover:bg-paper">
                   Make a referral
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </Link>
