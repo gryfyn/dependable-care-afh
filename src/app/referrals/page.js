@@ -1,16 +1,15 @@
+import JsonLd from "@/components/JsonLd";
+import { pageMetadata, breadcrumb, faqSchema } from "@/lib/seo";
 import Image from "next/image";
 import { Building2, HeartHandshake, Landmark, Wallet } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { Check, CtaBand, PageHero, SectionHeading } from "@/components/Blocks";
-import { admissionSteps } from "@/lib/content";
+import { admissionSteps, faqs } from "@/lib/content";
 import { site } from "@/lib/site";
 
-export const metadata = {
-  title: "Referrals & admissions | Dependable Care",
-  description: "How to refer someone to Dependable Care residential treatment facility, what to include in a referral packet, funding, and common questions.",
-};
+export const metadata = pageMetadata("Refer a Client to Residential Treatment", "Find case manager referral steps for adult mental health residential treatment in Oregon, including referral packets, screening, funding and admissions.", "/referrals");
 
 const packet = [
   "Referral form or cover letter with contact details for the referral source",
@@ -29,20 +28,11 @@ const funding = [
   [HeartHandshake, "Private pay", "Private pay may be available. Call us to discuss."],
 ];
 
-const faqs = [
-  ["Who can make a referral?", "Case managers, hospital social workers, community mental health programs, care coordinators, families and individuals themselves. Most referrals come through a treatment team."],
-  ["How long do residents stay?", "It depends on each person's needs and goals. Stays are reviewed regularly with the resident and their team, always working toward the next, more independent setting."],
-  ["Can residents leave the facility?", "Residents take part in community outings, appointments and activities. Time away is planned in line with each person's treatment plan and any legal requirements."],
-  ["Can family visit?", `Yes. Family involvement is encouraged when the resident wants it. ${site.visitingHours}.`],
-  ["Do you accept people with co-occurring substance use?", "Often, yes, when the person is working on recovery. We'll talk through each situation during screening."],
-  ["What if someone is in crisis?", "Staff follow each resident's safety plan and work with crisis services. In an emergency we call 911. Anyone can call or text 988 for the Suicide & Crisis Lifeline."],
-  ["What happens at discharge?", "We plan discharge with the resident and their team well ahead of time, and coordinate with the next provider so support carries on."],
-  ["Do you have an opening now?", "Openings change often. Call us for current availability."],
-];
 
 export default function ReferralsPage() {
   return (
     <>
+      <JsonLd data={[breadcrumb("/referrals"), faqSchema(faqs)]} />
       <Header />
       <main id="main">
         <PageHero

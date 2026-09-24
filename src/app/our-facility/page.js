@@ -1,3 +1,5 @@
+import { breadcrumb, pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Image from "next/image";
 import { Accessibility, BedDouble, Flame, ShieldCheck, Trees, Utensils } from "lucide-react";
 import Header from "@/components/Header";
@@ -8,10 +10,7 @@ import Reveal from "@/components/Reveal";
 import { CtaBand, PageHero, SectionHeading } from "@/components/Blocks";
 import { galleryPhotos } from "@/lib/content";
 
-export const metadata = {
-  title: "Our facility | Dependable Care",
-  description: "A photo tour of Dependable Care's residential treatment facility, its safety features and what a typical day looks like.",
-};
+export const metadata = pageMetadata("Tour Our Residential Treatment Facility", "Explore daily life at our adult mental health residential treatment facility in Oregon, including shared spaces, resident rooms, safety features and routines.", "/our-facility");
 
 const features = [
   [BedDouble, "Resident rooms", "Furnished bedrooms with a bed, storage and a window. Residents are encouraged to make their space their own."],
@@ -25,6 +24,7 @@ const features = [
 export default function OurFacilityPage() {
   return (
     <>
+      <JsonLd data={breadcrumb("/our-facility")} />
       <Header />
       <main id="main">
         <PageHero

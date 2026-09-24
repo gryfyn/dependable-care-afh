@@ -1,3 +1,6 @@
+import { serviceSchemas, breadcrumb, pageMetadata } from "@/lib/seo";
+import { serviceGroups } from "@/lib/content";
+import JsonLd from "@/components/JsonLd";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -5,10 +8,7 @@ import Reveal from "@/components/Reveal";
 import ServicesTabs from "@/components/ServicesTabs";
 import { Check, CtaBand, PageHero, SectionHeading } from "@/components/Blocks";
 
-export const metadata = {
-  title: "Treatment & services | Dependable Care",
-  description: "24-hour support, medication management, mental health support, independent living skills, community integration and transition planning.",
-};
+export const metadata = pageMetadata("Residential Mental Health Services", "Explore residential mental health treatment in Oregon, including medication management, daily support, life skills and transition planning for adult residents.", "/services");
 
 const included = [
   "Furnished room and shared living spaces",
@@ -30,6 +30,7 @@ const phases = [
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={[breadcrumb("/services"), ...serviceSchemas(serviceGroups)]} />
       <Header />
       <main id="main">
         <PageHero

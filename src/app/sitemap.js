@@ -1,9 +1,10 @@
 import { nav } from "@/lib/content";
-import { site } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
 
 export default function sitemap() {
   return nav.map(([href]) => ({
-    url: `${site.url}${href === "/" ? "" : href}`,
+    url: absoluteUrl(href),
+    lastModified: new Date(),
     changeFrequency: "monthly",
     priority: href === "/" ? 1 : 0.8,
   }));

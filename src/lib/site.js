@@ -5,7 +5,7 @@
 export const site = {
   name: "Dependable Care",
   kind: "Residential Treatment Facility",
-  url: "https://dependablecare.com", // TODO: real domain
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://dependablecare.com").replace(/\/+$/, ""), // TODO: real domain
 
   phone: "(123) 456-7890", // TODO: real number
   phoneHref: "tel:+11234567890", // TODO: match phone above
@@ -39,3 +39,7 @@ export const crisisLine = { label: "988 Suicide & Crisis Lifeline", call: "tel:9
 
 export const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postal}`;
 export const mapsQuery = encodeURIComponent(fullAddress);
+
+export function absoluteUrl(path = "/") {
+  return new URL(path, `${site.url}/`).toString();
+}

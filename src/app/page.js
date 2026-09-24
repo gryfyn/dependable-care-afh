@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
@@ -6,6 +7,8 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { Check, CtaBand, Eyebrow, SectionHeading } from "@/components/Blocks";
 import { site } from "@/lib/site";
+
+export const metadata = pageMetadata({ absolute: "Dependable Care | Adult Mental Health Treatment in Oregon" }, "Dependable Care provides adult mental health residential treatment in Oregon, with 24-hour support, daily life skills and a transition to independent living.", "/");
 
 const promises = [
   ["Awake staff 24/7", "Trained staff on site and awake around the clock, every day of the year."],

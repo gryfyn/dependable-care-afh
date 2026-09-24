@@ -1,3 +1,5 @@
+import { site } from "@/lib/site";
+
 // Page copy that is shared between pages. Photos are Unsplash stand-ins
 // (see public/images/CREDITS.md) until Dependable Care supplies its own.
 
@@ -114,4 +116,15 @@ export const galleryPhotos = [
   { src: "/images/bedroom-2.jpg", alt: "Second bedroom with white bedding", caption: "Bedroom" },
   { src: "/images/house-exterior-2.jpg", alt: "The building from the street", caption: "Out front" },
   { src: "/images/gardening.jpg", alt: "Hands planting in a garden bed", caption: "Garden projects" },
+];
+
+export const faqs = [
+  ["Who can make a referral?", "Case managers, hospital social workers, community mental health programs, care coordinators, families and individuals themselves. Most referrals come through a treatment team."],
+  ["How long do residents stay?", "It depends on each person's needs and goals. Stays are reviewed regularly with the resident and their team, always working toward the next, more independent setting."],
+  ["Can residents leave the facility?", "Residents take part in community outings, appointments and activities. Time away is planned in line with each person's treatment plan and any legal requirements."],
+  ["Can family visit?", `Yes. Family involvement is encouraged when the resident wants it. ${site.visitingHours}.`],
+  ["Do you accept people with co-occurring substance use?", "Often, yes, when the person is working on recovery. We'll talk through each situation during screening."],
+  ["What if someone is in crisis?", "Staff follow each resident's safety plan and work with crisis services. In an emergency we call 911. Anyone can call or text 988 for the Suicide & Crisis Lifeline."],
+  ["What happens at discharge?", "We plan discharge with the resident and their team well ahead of time, and coordinate with the next provider so support carries on."],
+  ["Do you have an opening now?", "Openings change often. Call us for current availability."],
 ];

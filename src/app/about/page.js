@@ -1,3 +1,5 @@
+import { breadcrumb, pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -5,10 +7,7 @@ import Reveal from "@/components/Reveal";
 import { Check, CtaBand, PageHero, SectionHeading } from "@/components/Blocks";
 import { site } from "@/lib/site";
 
-export const metadata = {
-  title: "About us | Dependable Care",
-  description: "Dependable Care's recovery-focused approach to residential mental health treatment, our values, who we serve and how we compare with other settings.",
-};
+export const metadata = pageMetadata("About Our Adult Mental Health RTF", "Learn about Dependable Care, an Oregon residential treatment facility (RTF) supporting adults with mental illness through recovery-focused care and life skills.", "/about");
 
 const values = [
   ["Dignity", "Residents are adults making their own choices. We listen, we explain, and we never talk down to anyone."],
@@ -43,6 +42,7 @@ const team = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumb("/about")} />
       <Header />
       <main id="main">
         <PageHero

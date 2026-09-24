@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { pageMetadata, breadcrumb } from "@/lib/seo";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -5,10 +7,7 @@ import ContactForm from "@/components/ContactForm";
 import { PageHero, SectionHeading } from "@/components/Blocks";
 import { crisisLine, fullAddress, mapsQuery, site } from "@/lib/site";
 
-export const metadata = {
-  title: "Contact | Dependable Care",
-  description: "Call, email or send a message to Dependable Care residential treatment facility about referrals, openings or tours.",
-};
+export const metadata = pageMetadata("Contact Us About Residential Treatment", "Contact Dependable Care about adult mental health residential treatment in Oregon. Ask about current openings, case manager referrals or scheduling a tour.", "/contact");
 
 export default function ContactPage() {
   const cards = [
@@ -20,6 +19,7 @@ export default function ContactPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumb("/contact")} />
       <Header />
       <main id="main">
         <PageHero
